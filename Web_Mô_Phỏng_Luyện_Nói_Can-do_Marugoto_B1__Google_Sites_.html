@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>まるごと B1 話すCan-do 自己評価 & AIコーチ</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1B365D',
+              900: '#122542',
+            },
+            teal: {
+              700: '#2C5E7A',
+              50: '#EBF3F7',
+            },
+            sand: {
+              50: '#FDF8EE',
+              100: '#F7EDD8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-700 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-navy-800 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 flex items-center justify-center font-jp font-bold text-lg shadow-inner shrink-0">
+          話
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight font-jp">
+            まるごと B1 話すCan-do 自己評価 & AIコーチ
+          </h1>
+          <p class="text-xs text-slate-200">
+            Bám sát 9 Topic 『まるごと 中級1 B1』 • Tự chọn Can-do Thử thách & Phản hồi chuyên sâu
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnOpenLog" type="button" class="px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+          <span>📒</span>
+          <span>学習ログ (<span id="logCountBadge">0</span>)</span>
+        </button>
+        <button id="btnOpenSettings" type="button" class="px-3 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 border border-slate-600">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Cấu hình</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- Pedagogical SRL Progress Bar -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+        <div id="stepPill1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-teal-50 border border-teal-700/30 text-navy-800">
+          <span class="w-6 h-6 rounded-full bg-navy-800 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">Topic & Can-do</p>
+            <p class="text-[11px] text-slate-600 truncate">Cố định + Challenge</p>
+          </div>
+        </div>
+        <div id="stepPill2" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">
+          <span class="w-6 h-6 rounded-full bg-slate-300 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">Nói Lượt 1 & Tự chấm</p>
+            <p class="text-[11px] truncate">Khóa tự đánh giá trước</p>
+          </div>
+        </div>
+        <div id="stepPill3" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">
+          <span class="w-6 h-6 rounded-full bg-slate-300 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">AI Feedback Can-do</p>
+            <p class="text-[11px] truncate">Từ vựng・Ngữ pháp・Idea・Cấu trúc</p>
+          </div>
+        </div>
+        <div id="stepPill4" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">
+          <span class="w-6 h-6 rounded-full bg-slate-300 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold truncate">Mô phỏng Lượt 2</p>
+            <p class="text-[11px] truncate">Sửa lỗi & Lưu 学習ログ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: TOPIC -> FIXED CAN-DO + CHALLENGE CAN-DO -> FLOW MEMO -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-teal-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold flex items-center gap-2">
+          <span>BƯỚC 1: CHỌN TOPIC MARUGOTO B1 → CAN-DO CỐ ĐỊNH & THỬ THÁCH</span>
+        </h2>
+        <button id="btnLoadDemo" type="button" class="px-3 py-1.5 rounded-lg bg-sand-50 text-navy-800 hover:bg-sand-100 text-xs font-semibold transition shadow-sm">
+          ✨ Nạp nhanh bài mẫu thử nghiệm
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-5">
+        <!-- 1.1 Topic Selector (9 Topics of Marugoto B1) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            1.1. Chọn Topic trong giáo trình 『まるごと 中級1 B1』 (Topic 1 – Topic 9):
+          </label>
+          <div id="topicGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 1.2 Fixed Can-do Selector for Selected Topic -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            1.2. Chọn mục tiêu Can-do cố định của <span id="lblCurrentTopicName" class="text-navy-800">Topic 1</span>:
+          </label>
+          <div id="fixedCandoGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 1.3 Optional Challenge Can-do Selector (Riêng cho mỗi Topic) -->
+        <div class="border-2 border-dashed border-teal-700/40 bg-teal-50/40 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-navy-800 flex items-center gap-1.5">
+                <span>🚀 1.3. Chọn thêm Can-do Thử thách (Challenge — Tùy chọn nâng cao riêng cho Topic này)</span>
+              </h3>
+              <p class="text-[11px] text-slate-600">
+                Muốn bứt phá lên mức <strong>4 (すばらしい)</strong>? Hãy chọn 1 thử thách bên dưới, nhờ AI gợi ý thêm hoặc tự đặt mục tiêu riêng!
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnAiSuggestChallenge" type="button" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                <span id="aiChallengeSpinner" class="hidden animate-spin">⏳</span>
+                <span>✨ AI gợi ý Challenge mới</span>
+              </button>
+              <button id="btnClearChallenge" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition">
+                Bỏ Challenge
+              </button>
+            </div>
+          </div>
+
+          <!-- Preset + AI-generated Challenge Cards -->
+          <div id="challengeCandoList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Custom User-Typed Challenge Input -->
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="customChallengeInput" type="text" placeholder="Hoặc tự nhập mục tiêu Can-do thử thách của riêng bạn (VD: 敬語を使いながら、相手の提案に丁寧に代案を出せる)..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-jp focus:outline-none focus:ring-2 focus:ring-teal-700" />
+            <button id="btnApplyCustomChallenge" type="button" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shrink-0">
+              + Áp dụng thử thách này
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Task Summary & Textbook Anchors (Strategy, Grammar, Pronunciation) -->
+        <div class="bg-sand-50 border border-amber-200/90 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="badgeMode" class="px-2.5 py-1 rounded-md bg-navy-800 text-white text-xs font-bold font-jp">
+                PART2 会話する
+              </span>
+              <span id="badgeCandoCode" class="px-2.5 py-1 rounded-md bg-teal-700 text-white text-xs font-bold">
+                Can-do 2
+              </span>
+              <span id="badgeChallengeActive" class="hidden px-2.5 py-1 rounded-md bg-amber-600 text-white text-xs font-bold">
+                + Challenge Active
+              </span>
+            </div>
+            <button id="btnSwitchPrompt" type="button" class="text-xs text-teal-700 hover:text-navy-800 font-semibold underline">
+              Đổi tình huống luyện tập ↻
+            </button>
+          </div>
+
+          <!-- Active Can-do Display -->
+          <div class="space-y-1">
+            <p id="selectedCandoJp" class="text-sm font-bold text-navy-800 font-jp leading-relaxed"></p>
+            <p id="selectedCandoVi" class="text-xs text-slate-600"></p>
+            <div id="activeChallengeBanner" class="hidden mt-2 p-2.5 rounded-lg bg-amber-100/80 border border-amber-300 text-xs text-amber-950">
+              <span class="font-bold">🚀 Mục tiêu Challenge đi kèm: </span>
+              <span id="activeChallengeText" class="font-jp font-medium"></span>
+            </div>
+          </div>
+
+          <!-- Textbook Anchors (Marugoto B1 Syllabus tr. 18-21) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-amber-200/80 text-xs">
+            <div class="bg-white/90 rounded-lg p-2.5 border border-amber-200/70">
+              <p class="font-bold text-navy-800 mb-0.5">🧭 ストラテジー (Chiến lược sách)</p>
+              <p id="bookStrategyText" class="text-slate-700 font-jp text-[11px] leading-relaxed"></p>
+            </div>
+            <div class="bg-white/90 rounded-lg p-2.5 border border-amber-200/70">
+              <p class="font-bold text-navy-800 mb-0.5">📐 文法・文型 (Mẫu câu Topic)</p>
+              <p id="bookGrammarText" class="text-slate-700 font-jp text-[11px] leading-relaxed"></p>
+            </div>
+            <div class="bg-white/90 rounded-lg p-2.5 border border-amber-200/70">
+              <p class="font-bold text-navy-800 mb-0.5">🔊 発音 (Điểm ngữ âm sách)</p>
+              <p id="bookPronunciationText" class="text-slate-700 font-jp text-[11px] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Editable Scenario Context -->
+          <div class="pt-1">
+            <label for="taskContextInput" class="block text-xs font-bold text-slate-700 mb-1">
+              Bối cảnh & Nhiệm vụ nói (場面＋目的 — có thể chỉnh sửa theo đề của lớp):
+            </label>
+            <textarea id="taskContextInput" rows="2" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-700"></textarea>
+          </div>
+        </div>
+
+        <!-- Anti-Script Keyword Card (流れのメモ - Max 5 keywords) -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-navy-800 flex items-center gap-1.5">
+                <span>📝 Thẻ ghi nhớ luồng ý (流れのメモ) — Tối đa 5 từ khóa</span>
+              </h3>
+              <p class="text-[11px] text-slate-500">
+                Chuẩn <em>Marugoto B1</em>: Chỉ ghi tối đa 5 từ khóa gợi ý luồng ý, không viết nguyên văn kịch bản để rèn tư duy nói tự nhiên.
+              </p>
+            </div>
+            <button id="btnFillKeywords" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-medium text-slate-700 transition">
+              + Gợi ý 5 từ khóa theo Topic
+            </button>
+          </div>
+
+          <div class="flex gap-2 mb-2.5">
+            <input id="keywordInput" type="text" maxlength="25" placeholder="Nhập 1 từ khóa ngắn rồi nhấn Thêm..." class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-jp focus:outline-none focus:ring-2 focus:ring-teal-700" />
+            <button id="btnAddKeyword" type="button" class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-semibold transition shrink-0">
+              Thêm (<span id="kwCounter">0</span>/5)
+            </button>
+          </div>
+
+          <div id="keywordChips" class="flex flex-wrap gap-2 min-h-[32px]">
+            <span class="text-xs italic text-slate-400">Chưa có từ khóa nào trên thẻ ghi nhớ...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: TURN 1 SPEAKING & ANTI-PASSIVE SELF-ASSESSMENT LOCK -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-navy-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold">
+          BƯỚC 2: THỰC HÀNH NÓI LƯỢT 1 & KHÓA TỰ ĐÁNH GIÁ TRƯỚC
+        </h2>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-teal-700 text-white font-medium">
+          Anti-Passive Lock
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-5">
+        <!-- Input Mode Switcher -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button id="tabAudioMode" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+            <span>🎙️ Ghi âm giọng nói (Chấm đủ 4 tiêu chí /16đ)</span>
+          </button>
+          <button id="tabTextMode" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+            <span>⌨️ Nhập bản chép lời Text (Chấm 3 tiêu chí /12đ)</span>
+          </button>
+        </div>
+
+        <!-- Panel A: Audio Recorder -->
+        <div id="panelAudioMode" class="space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div id="recIndicator" class="w-12 h-12 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xl shrink-0 transition">
+                🎙️
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="recTimer" class="text-lg font-bold font-mono text-navy-800">00:00</span>
+                  <span id="recTargetHint" class="text-xs text-slate-500">(Mục tiêu B1: 01:30 – 02:00)</span>
+                </div>
+                <p id="recStatusText" class="text-xs text-slate-600">
+                  Nhấn "Bắt đầu ghi âm" và nói tự nhiên dựa theo thẻ 流れのメモ.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+              <button id="btnStartRec" type="button" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                <span>●</span>
+                <span>Bắt đầu ghi âm</span>
+              </button>
+              <button id="btnStopRec" type="button" disabled class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-bold transition cursor-not-allowed">
+                ■ Dừng lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Audio Playback -->
+          <div id="audioPreviewBox" class="hidden bg-teal-50/70 border border-teal-700/20 rounded-xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-navy-800">✅ Bản ghi âm Lượt 1 đã sẵn sàng gửi giám khảo AI:</span>
+              <button id="btnClearAudio" type="button" class="text-xs text-rose-600 hover:underline font-medium">Xóa ghi âm lại</button>
+            </div>
+            <audio id="audioPlayer1" controls class="w-full h-9"></audio>
+          </div>
+        </div>
+
+        <!-- Transcript Box -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="turn1Transcript" class="block text-xs font-bold text-slate-700">
+              Nội dung lời nói Lượt 1 (Tự động nhận diện giọng nói nếu trình duyệt hỗ trợ, hoặc gõ trực tiếp):
+            </label>
+            <span id="charCount1" class="text-[11px] text-slate-400">0 ký tự</span>
+          </div>
+          <textarea id="turn1Transcript" rows="4" placeholder="Nhập hoặc ghi âm lời nói tiếng Nhật của bạn tại đây..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-jp leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-700"></textarea>
+        </div>
+
+        <!-- Mandatory Self-Assessment Lock Box -->
+        <div class="bg-sand-50 border-2 border-amber-300 rounded-xl p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🔒</span>
+            <h3 class="text-xs sm:text-sm font-bold text-navy-800">
+              KHÓA TỰ ĐÁNH GIÁ TRƯỚC (Bắt buộc hoàn thành để mở khóa phân tích AI theo Can-do)
+            </h3>
+          </div>
+          <p class="text-xs text-slate-600">
+            Đối chiếu bài nói vừa rồi với <strong>Can-do cố định</strong> (và <strong>Challenge</strong> nếu có) theo thang 4 bậc <em>Marugoto B1</em>:
+          </p>
+
+          <!-- 4-Level Self-Rating Radio Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="selfScoreGroup">
+            <label class="cursor-pointer">
+              <input type="radio" name="selfScore1" value="1" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-rose-600 peer-checked:bg-rose-50 transition h-full">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-rose-700">Mức 1</span>
+                  <span class="text-[11px] font-jp font-bold text-slate-600">がんばって</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Chưa đạt Can-do, còn ngập ngừng nhiều.</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="selfScore1" value="2" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-amber-600 peer-checked:bg-amber-50 transition h-full">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-amber-700">Mức 2</span>
+                  <span class="text-[11px] font-jp font-bold text-slate-600">もう少し</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Đạt một phần Can-do nhưng thiếu lý do/liên kết.</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="selfScore1" value="3" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-emerald-600 peer-checked:bg-emerald-50 transition h-full">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-700">Mức 3 (Chuẩn)</span>
+                  <span class="text-[11px] font-jp font-bold text-slate-600">できた</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Đạt trọn vẹn Can-do B1, diễn đạt mạch lạc.</p>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="selfScore1" value="4" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-slate-300 bg-white peer-checked:border-navy-800 peer-checked:bg-teal-50 transition h-full">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-navy-800">Mức 4</span>
+                  <span class="text-[11px] font-jp font-bold text-slate-600">すばらしい</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Đạt cả Can-do chính & Challenge rất tự nhiên.</p>
+              </div>
+            </label>
+          </div>
+
+          <div>
+            <label for="selfReasonInput" class="block text-xs font-bold text-slate-700 mb-1">
+              Lý do bạn tự chấm mức này (Đã làm được gì so với Can-do / còn thiếu gì?):
+            </label>
+            <input id="selfReasonInput" type="text" placeholder="VD: Đã nêu đủ lý do theo Can-do nhưng chưa dùng được mẫu câu của bài và thiếu ý mở rộng..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-700" />
+          </div>
+
+          <div class="pt-1 flex justify-end">
+            <button id="btnEvaluateTurn1" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+              <span id="eval1Spinner" class="hidden animate-spin">⏳</span>
+              <span>🔓 Mở khóa & Nhận AI Feedback chi tiết theo Can-do</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: CAN-DO ANCHORED AI FEEDBACK (4 PILLARS: VOCAB, GRAMMAR, IDEA, STRUCTURE) -->
+    <section id="step3Section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-teal-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold">
+          BƯỚC 3: PHẢN HỒI CHUYÊN SÂU DỰA TRÊN CAN-DO & 4 TRỤ CỘT GỢI Ý NÂNG CẤP
+        </h2>
+        <span id="rubricModeTag" class="text-xs px-2.5 py-0.5 rounded-full bg-navy-800 text-white font-semibold">
+          Thang 16 điểm
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-6">
+        <!-- 3.1 Cognitive Calibration Banner -->
+        <div id="calibrationCard" class="rounded-xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-50 border-slate-200">
+          <div class="space-y-1">
+            <span id="calibrationBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Khớp chuẩn nhận thức
+            </span>
+            <h3 id="calibrationHeadline" class="text-sm sm:text-base font-bold text-navy-800"></h3>
+            <p id="calibrationNote" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs">
+            <div class="text-center">
+              <p class="text-[11px] text-slate-500 font-medium">Bạn tự chấm</p>
+              <p id="dispSelfScore" class="text-xl font-bold text-slate-700">3 / 4</p>
+            </div>
+            <div class="text-slate-300 font-bold">→</div>
+            <div class="text-center">
+              <p class="text-[11px] text-teal-700 font-bold">AI đề xuất</p>
+              <p id="dispAiLevel" class="text-xl font-bold text-navy-800">3 / 4</p>
+            </div>
+            <div class="border-l border-slate-200 pl-3 text-center">
+              <p class="text-[11px] text-slate-500 font-medium">Tổng Rubric</p>
+              <p id="dispTotalRubric" class="text-base font-bold text-teal-700">13 / 16</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 Marugoto B1 4-Criterion Rubric -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="rubricBreakdownGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- 3.3 Direct Can-do Attainment Reflection (Base Can-do + Challenge Can-do + Strategy) -->
+        <div class="rounded-xl border-2 border-navy-800/20 bg-teal-50/50 p-4 space-y-3">
+          <h3 class="text-xs sm:text-sm font-bold text-navy-800 flex items-center gap-2">
+            <span>🎯 ĐỐI CHIẾU TRỰC TIẾP VỚI MỤC TIÊU CAN-DO ĐÃ CHỌN</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-1.5">
+              <p class="font-bold text-navy-800">1. Mức độ đạt Can-do cố định (Trong sách Marugoto B1):</p>
+              <p id="baseCandoReflection" class="text-slate-700 leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border border-slate-200 space-y-1.5">
+              <p class="font-bold text-amber-800">2. Mức độ chinh phục Challenge & Chiến lược (ストラテジー):</p>
+              <p id="challengeStrategyReflection" class="text-slate-700 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3 text-xs">
+            <span class="font-bold text-emerald-900">🌟 Điểm làm tốt trích từ bài nói: </span>
+            <span id="goodPointsInline" class="text-slate-700"></span>
+          </div>
+        </div>
+
+        <!-- 3.4 Rich 4-Pillar Can-do Coaching Suggestions (Vocab, Grammar, Ideas, Structure) -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-navy-800">
+              💡 GỢI Ý NÂNG CẤP CHI TIẾT THEO CAN-DO (4 TRỤ CỘT)
+            </h3>
+            <span class="text-[11px] text-slate-500">Nhấn 🔊 ở từng mẫu câu để nghe phát âm chuẩn Nhật</span>
+          </div>
+
+          <!-- Pillar Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="pillarTabButtons">
+            <button type="button" data-pillar="vocab" class="pillar-tab-btn px-3 py-2.5 rounded-xl bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition">
+              <span>📚 Từ vựng & Diễn đạt</span>
+            </button>
+            <button type="button" data-pillar="grammar" class="pillar-tab-btn px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>📐 Ngữ pháp Marugoto</span>
+            </button>
+            <button type="button" data-pillar="ideas" class="pillar-tab-btn px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>💡 Ý tưởng (Idea)</span>
+            </button>
+            <button type="button" data-pillar="structure" class="pillar-tab-btn px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span>🏗️ Cấu trúc bài nói</span>
+            </button>
+          </div>
+
+          <!-- Pillar 1: Vocabulary & Collocations -->
+          <div id="pillarPanel-vocab" class="pillar-panel rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <p class="text-xs font-bold text-navy-800">📚 Gợi ý Từ vựng, Cụm từ & Câu rào đón/Phản hồi phục vụ trực tiếp cho Can-do này:</p>
+            <div id="vocabSuggestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Pillar 2: Grammar Patterns (Marugoto B1) -->
+          <div id="pillarPanel-grammar" class="pillar-panel hidden rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <p class="text-xs font-bold text-navy-800">📐 Nâng cấp Ngữ pháp & Mẫu câu chuẩn 『まるごと B1』 để đạt trọn vẹn Can-do:</p>
+            <div id="grammarSuggestionsList" class="space-y-3"></div>
+          </div>
+
+          <!-- Pillar 3: Content Ideas & Angles -->
+          <div id="pillarPanel-ideas" class="pillar-panel hidden rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <p class="text-xs font-bold text-navy-800">💡 Gợi ý Ý tưởng (Idea), Lý do & Ví dụ mở rộng để bài nói thuyết phục hơn:</p>
+            <div id="ideaSuggestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Pillar 4: Discourse / Conversation Structure -->
+          <div id="pillarPanel-structure" class="pillar-panel hidden rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <p class="text-xs font-bold text-navy-800">🏗️ Khung Cấu trúc & Từ nối (接続詞・談話構成) giúp đạt chuẩn Mức 3–4 của Can-do:</p>
+            <div id="structureSuggestionsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: TURN 2 MICRO-SIMULATION & REFLECTION EXPORT -->
+    <section id="step4Section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-navy-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold">
+          BƯỚC 4: MÔ PHỎNG LƯỢT 2 (ÁP DỤNG GỢI Ý CAN-DO) & LƯU 学習ログ
+        </h2>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500 text-navy-900 font-bold">
+          Turn 2 Practice
+        </span>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- AI Partner Simulation Prompt -->
+        <div class="bg-teal-50 border border-teal-700/30 rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-navy-800">
+              🗣️ Đối tác AI phản hồi tình huống Lượt 2 (Hãy thử lồng ghép Từ vựng / Ngữ pháp / Idea / Cấu trúc ở Bước 3):
+            </span>
+            <button id="btnPlayPartnerPrompt" type="button" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs">
+              <span>🔊</span>
+              <span>Nghe lời đối tác AI</span>
+            </button>
+          </div>
+          <p id="aiPartnerPromptJp" class="text-sm sm:text-base font-bold text-navy-900 font-jp leading-relaxed"></p>
+          <p id="aiPartnerPromptVi" class="text-xs text-slate-600 italic"></p>
+        </div>
+
+        <!-- Turn 2 Recording / Text Input -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="turn2Transcript" class="text-xs font-bold text-slate-700">
+              Lời nói nâng cấp Lượt 2 của bạn (Ghi âm nhanh hoặc nhập câu trả lời):
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="btnStartRec2" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                ● Ghi âm Lượt 2
+              </button>
+              <button id="btnStopRec2" type="button" disabled class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed">
+                ■ Dừng
+              </button>
+            </div>
+          </div>
+
+          <div id="audioPreviewBox2" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-2">
+            <audio id="audioPlayer2" controls class="w-full h-8"></audio>
+          </div>
+
+          <textarea id="turn2Transcript" rows="3" placeholder="Nói hoặc nhập lượt phản hồi đã nâng cấp theo Can-do tại đây..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-jp leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-700"></textarea>
+
+          <div class="flex justify-end">
+            <button id="btnEvaluateTurn2" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+              <span id="eval2Spinner" class="hidden animate-spin">⏳</span>
+              <span>✅ Chấm điểm Lượt 2 & Tạo tóm tắt Reflection Sheet</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Turn 2 Final Result & Copyable Reflection Log Summary -->
+        <div id="turn2ResultBox" class="hidden rounded-xl border-2 border-emerald-500 bg-emerald-50/40 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-900">
+              🎉 Kết quả vòng lặp tự điều chỉnh theo Can-do (Lượt 1 → Lượt 2)
+            </h3>
+            <span id="turn2ScoreProgression" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold">
+              10/16đ → 13/16đ (Mức 3 できた)
+            </span>
+          </div>
+
+          <p id="turn2FeedbackText" class="text-xs text-slate-700 leading-relaxed"></p>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-navy-800">📋 Tóm tắt 2 dòng để dán vào Phiếu phản tư / Nhật ký học tập (Excel):</span>
+              <button id="btnCopySummary" type="button" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition flex items-center gap-1">
+                <span>📋 Copy tóm tắt</span>
+              </button>
+            </div>
+            <textarea id="reflectionSummaryOutput" rows="2" readonly class="w-full rounded-lg bg-slate-50 border border-slate-200 p-2 text-xs text-slate-800 font-sans focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    Hệ thống Tự đánh giá Can-do Kỹ năng Nói B1 • Bám sát 9 Topic giáo trình <em>『まるごと 日本のことばと文化 中級1 B1』</em> & <em>JF日本語教育スタンダード</em>
+  </footer>
+
+  <!-- MODAL 1: LEARNING LOG (学習ログ) -->
+  <div id="logModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="bg-navy-800 text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold">📒 Nhật ký theo dõi tiến độ tự điều chỉnh (学習ログ)</h3>
+        <button id="btnCloseLog" type="button" class="text-slate-300 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div id="logModalBody" class="p-4 overflow-y-auto space-y-3 flex-1">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btnClearLogs" type="button" class="text-xs text-rose-600 hover:underline font-medium">Xóa toàn bộ lịch sử</button>
+        <button id="btnCopyAllLogs" type="button" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
+          📋 Copy toàn bộ bảng Nhật ký (Dán vào Excel)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: OPTIONAL SETTINGS FOR GOOGLE SITES DEPLOYMENT -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden">
+      <div class="bg-navy-800 text-white px-4 py-3 flex items-center justify-between">
+        <h3 class="text-sm font-bold">⚙️ Cấu hình nhúng Google Sites</h3>
+        <button id="btnCloseSettings" type="button" class="text-slate-300 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs text-slate-700">
+        <p class="leading-relaxed">
+          Khi chạy thử trong môi trường này, hệ thống tự động kết nối AI mà không cần nhập khóa. Nếu bạn nhúng mã này lên trang <strong>Google Sites</strong> công khai của lớp học, bạn có thể nhập Gemini API Key cá nhân bên dưới (lưu cục bộ trên trình duyệt):
+        </p>
+        <div>
+          <label for="customApiKeyInput" class="block font-bold text-slate-800 mb-1">Gemini API Key (Tùy chọn):</label>
+          <input id="customApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-700" />
+        </div>
+        <div class="bg-sand-50 border border-amber-200 rounded-lg p-2.5 text-[11px] text-slate-600">
+          <strong>Mẹo nhúng Google Sites:</strong> Mở Google Sites → Chọn <em>Chèn (Insert)</em> → <em>Nhúng (Embed)</em> → Tab <em>Nhúng mã (Embed code)</em> → Dán toàn bộ code file này và kéo khung hiển thị rộng 100%.
+        </div>
+      </div>
+      <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex justify-end gap-2">
+        <button id="btnSaveSettings" type="button" class="px-4 py-2 rounded-lg bg-navy-800 text-white text-xs font-bold hover:bg-navy-900">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE CURRICULUM DATA: 9 TOPICS OF MARUGOTO 中級1 B1 (tr. 18–21)
+    //    Each Topic includes Fixed Book Can-dos + Topic-Specific Challenge Can-dos
+    // =========================================================================
+    const MARUGOTO_TOPICS = [
+      {
+        id: "T1",
+        num: 1,
+        titleJp: "はじめての人と",
+        titleVi: "Với người mới gặp lần đầu",
+        page: "p.41",
+        strategy: "はじめての人に話しかける / お願いをする / 漢字のことばの意味を推測する",
+        grammar: "尊敬語（いらっしゃる・おVになります）、Vはじめる、名詞で終わる言い方、〜ばと思っている、〜といいな",
+        pronunciation: "疑問文のアクセントとイントネーション",
+        fixedCandos: [
+          {
+            code: "Can-do 2",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "知らない人に話しかけて、相手のことについて質問したり、自分のことについてくわしく話したりすることができる。",
+            vi: "Bắt chuyện với người chưa quen, đặt câu hỏi về đối phương và kể chi tiết về bản thân.",
+            prompts: [
+              "【Topic 1 - Can-do 2】Tại buổi giao lưu sinh viên Việt – Nhật, bạn bắt chuyện với một lưu học sinh Nhật Bản vừa mới đến trường. Hãy mở lời lịch sự, hỏi thăm ấn tượng/chuyên ngành của bạn ấy và chia sẻ về bản thân.",
+              "【Topic 1 - Can-do 2】Trong ngày đầu tiên đi làm thêm hoặc tham gia câu lạc bộ, hãy bắt chuyện làm quen với một anh/chị khóa trên người Nhật."
+            ],
+            sampleKeywords: ["はじめまして", "どちらから", "専攻", "3年前から", "いろいろ情報交換"],
+            demoTranscript: "あ、すみません、はじめまして。ベトナム人のマイです。日本から来ましたか。専門は何ですか。私は日本語を勉強しています。よろしくお願いします。",
+            demoSelfReason: "Đã chào hỏi và hỏi quê quán, chuyên ngành nhưng cách hỏi hơi ngắn và chưa dùng kính ngữ của Topic 1."
+          },
+          {
+            code: "Can-do 3",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分のプロフィール、希望や抱負などの入ったまとまりのある自己紹介ができる。",
+            vi: "Tự giới thiệu mạch lạc bao gồm thông tin cá nhân, mong muốn và hoài bão.",
+            prompts: [
+              "【Topic 1 - Can-do 3】Hãy tự giới thiệu bản thân trong 90 giây trước lớp học có giảng viên người Nhật: xuất thân, điểm mạnh/sở thích, lý do học tiếng Nhật và dự định/hoài bão tương lai.",
+              "【Topic 1 - Can-do 3】Tự giới thiệu bản thân trong buổi phỏng vấn học bổng hoặc chương trình trao đổi sinh viên ngắn hạn tại Nhật."
+            ],
+            sampleKeywords: ["〜と申します", "大学3年生", "趣味・特技", "〜ばと思っている", "〜といいな"],
+            demoTranscript: "はじめまして。グエン・ミンと申します。ハノイ出身で、大学3年生です。趣味は写真を撮ることです。大学を卒業したら、日本の会社で働きたいです。ここでいろいろな人と知り合いたいです。",
+            demoSelfReason: "Đã giới thiệu đủ tên, quê quán, sở thích và dự định nhưng kết câu còn đơn giản."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T1-A】初対面の目上の人や先輩に対して、尊敬語（いらっしゃる・お〜になる）と丁寧な前置きを使いながら、共通点を見つけて会話を広げることができる。",
+          "【Challenge T1-B】自己紹介の中で、自分の名前の由来やこれまでの経験と将来の抱負（〜ばと思っている・〜といいな）を関連づけて説得力をもって語ることができる。"
+        ]
+      },
+      {
+        id: "T2",
+        num: 2,
+        titleJp: "おすすめの料理",
+        titleVi: "Món ăn gợi ý",
+        page: "p.59",
+        strategy: "わからないことばをくり返して、聞き返す / 思い出せない単語を質問する",
+        grammar: "〜みたいだ、〜でしょうか、疑問詞＋Vばいい、連用中止、Vたあと、Vておく、自動詞・他動詞、Vてくる",
+        pronunciation: "名詞のアクセント",
+        fixedCandos: [
+          {
+            code: "Can-do 7",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "いっしょに買い物をしながら、料理の材料について、何をどこで買えばいいか、どう使えばいいかなどを、話し合うことができる。",
+            vi: "Cùng đi mua sắm và thảo luận về nguyên liệu nấu ăn: nên mua gì ở đâu, dùng như thế nào.",
+            prompts: [
+              "【Topic 2 - Can-do 7】Bạn và một người bạn Nhật cùng đi siêu thị chuẩn bị nấu món ăn Việt Nam cho tiệc liên hoan. Hãy thảo luận xem nên chọn nguyên liệu nào, hỏi tên gia vị tiếng Nhật và cách dùng.",
+              "【Topic 2 - Can-do 7】Bạn muốn nấu một món ăn Nhật nhưng không rõ loại nước sốt/gia vị nào phù hợp. Hãy hỏi nhân viên hoặc bạn người Nhật tại siêu thị."
+            ],
+            sampleKeywords: ["何を買えばいい", "〜みたいだ", "どうやって使えば", "この調味料", "代わりに"],
+            demoTranscript: "ねえ、生春巻きを作りたいんですが、どんな野菜を買えばいいでしょうか。あと、このソース、どうやって使えばいいんですか。",
+            demoSelfReason: "Đã hỏi mua rau gì và cách dùng nước chấm nhưng chưa mô tả được nguyên liệu khi quên từ."
+          },
+          {
+            code: "Can-do 8",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分の国の料理の特徴や作り方などを、わかりやすく説明できる。",
+            vi: "Giải thích dễ hiểu đặc trưng và cách làm món ăn của nước mình.",
+            prompts: [
+              "【Topic 2 - Can-do 8】Giới thiệu đặc trưng và các bước chế biến một món ăn tiêu biểu của Việt Nam (Phở, Nem rán, Bánh xèo...) cho bạn bè người Nhật trong 90 giây.",
+              "【Topic 2 - Can-do 8】Giải thích cách làm một món ăn đơn giản mà bạn tự tin nhất kèm lưu ý để món ăn ngon hơn."
+            ],
+            sampleKeywords: ["一番人気", "材料を切り", "混ぜたあと", "焼いておく", "〜てきたら"],
+            demoTranscript: "今日はベトナムの『バインセオ』の作り方を説明します。まず、粉と水を混ぜておきます。次に、えびや豚肉を切ります。フライパンで焼いて、色が変わってきたら、もやしを入れて半分に折ります。とてもおいしいです。",
+            demoSelfReason: "Đã nêu đúng trình tự các bước làm và dùng Vておく / Vてくる nhưng thiếu phần giới thiệu đặc trưng và cách ăn."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T2-A】料理の材料や調理器具の名前を忘れたとき、「〜みたいだ」「どうやって使えばいいですか」を使って相手に質問しながら買い物を進めることができる。",
+          "【Challenge T2-B】料理の作り方だけでなく、その料理が食べられる場面や美味しく食べるコツ（連用中止・Vたあと・Vておく）まで盛り込んでわかりやすく説明できる。"
+        ]
+      },
+      {
+        id: "T3",
+        num: 3,
+        titleJp: "私の好きな音楽",
+        titleVi: "Âm nhạc tôi yêu thích",
+        page: "p.77",
+        strategy: "ことばの一部をくり返して、聞き返す / あいづちを打つ",
+        grammar: "V(さ)せてください、V(さ)せる（使役）、Vこと(が)ある、Nをはじめ、Vと〜、まるで〜ようだ、〜かな(あ)",
+        pronunciation: "疑問文のイントネーション",
+        fixedCandos: [
+          {
+            code: "Can-do 12",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "音楽の好みや経験などについて、友人と話すことができる。また、相手の話に簡単にコメントできる。",
+            vi: "Trò chuyện với bạn bè về sở thích và trải nghiệm âm nhạc, đồng thời bình luận ngắn về câu chuyện của đối phương.",
+            prompts: [
+              "【Topic 3 - Can-do 12】Trò chuyện với bạn người Nhật về thói quen nghe nhạc hoặc kỷ niệm đi xem concert/hát karaoke; đáp lời tự nhiên bằng あいづち và hỏi lại khi chưa rõ tên ca sĩ/bài hát.",
+              "【Topic 3 - Can-do 12】Bạn người Nhật vừa giới thiệu một ban nhạc J-Pop bạn ấy thích. Hãy phản hồi, chia sẻ gu âm nhạc của bạn và gợi ý một bài hát Việt Nam."
+            ],
+            sampleKeywords: ["そうなんですか", "ライブに行く", "ときどき聴く", "〜をはじめ", "おすすめ"],
+            demoTranscript: "へえ、日本のロックが好きなんですか。私はよくバラードを聴きます。ストレスがあるとき、音楽を聴くとリラックスできます。",
+            demoSelfReason: "Đã phản hồi và nêu sở thích nghe nhạc ballad nhưng chưa hỏi ngược lại bạn để mở rộng hội thoại."
+          },
+          {
+            code: "Can-do 13",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分の好きな音楽について、好きな理由や魅力が説明できる。",
+            vi: "Giải thích lý do yêu thích và sức hút của dòng nhạc hoặc ca sĩ mình yêu thích.",
+            prompts: [
+              "【Topic 3 - Can-do 13】Giới thiệu ca sĩ, ban nhạc hoặc dòng nhạc bạn yêu thích nhất trong 90 giây: nêu tên các bài tiêu biểu, lý do yêu thích và cảm xúc khi nghe.",
+              "【Topic 3 - Can-do 13】Giới thiệu một bài hát Việt Nam hoặc Nhật Bản gắn với kỷ niệm đáng nhớ của bạn."
+            ],
+            sampleKeywords: ["〜をはじめ", "メロディー", "歌詞の意味", "聴くと〜", "まるで〜ようだ"],
+            demoTranscript: "私が好きな歌手はデン・ヴァウです。『Mang tiền về cho mẹ』をはじめ、いい曲がたくさんあります。彼の曲を聴くと、家族のことを思い出します。歌詞がとてもいいからです。",
+            demoSelfReason: "Đã dùng được Nをはじめ và Vと nhưng miêu tả cảm xúc còn ngắn."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T3-A】相手の話に対して多様な「あいづち」を打ち、聞き取れなかった単語は一部をくり返して聞き返しながら会話を自然に広げることができる。",
+          "【Challenge T3-B】好きな音楽の魅力を、「Nをはじめ」「まるで〜ようだ」などの比喩表現や自分の体験と結びつけて感情豊かに語ることができる。"
+        ]
+      },
+      {
+        id: "T4",
+        num: 4,
+        titleJp: "温泉に行こう",
+        titleVi: "Hãy đi suối nước nóng",
+        page: "p.95",
+        strategy: "考えながら話しているということを相手に伝える",
+        grammar: "謙譲語（〜と申します・おVいたします）、Vていただけますか／いただけませんか、〜になります",
+        pronunciation: "動詞のアクセント（辞書形、て形）",
+        fixedCandos: [
+          {
+            code: "Can-do 17",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "食事や部屋などについて、ホテルや旅館に、理由を言って変更してもらうことができる。",
+            vi: "Nêu lý do để nhờ khách sạn hoặc lữ quán thay đổi bữa ăn, phòng ở...",
+            prompts: [
+              "【Topic 4 - Can-do 17】Bạn đang nhận phòng tại một lữ quán Nhật Bản (旅館). Vì đi cùng người nhà không ăn được đồ sống (hoặc bị dị ứng trứng/hải sản), hãy nói chuyện với lễ tân để nêu lý do và nhờ đổi sang món khác.",
+              "【Topic 4 - Can-do 17】Bạn đã đặt phòng kiểu Âu tại khách sạn Nhật nhưng muốn đổi sang phòng kiểu Nhật (和室) có tầm nhìn đẹp hơn để trải nghiệm văn hóa. Hãy thương lượng lịch sự với nhân viên."
+            ],
+            sampleKeywords: ["予約した〜と申します", "生魚が食べられない", "変えていただけませんか", "代わりに", "考えさせてください"],
+            demoTranscript: "すみません。今日の夕食ですが、生魚が食べられません。だから、ほかの料理に変えてください。……はい、天ぷらでいいです。",
+            demoSelfReason: "Đã báo không ăn được cá sống và đổi sang tempura nhưng nói hơi trực tiếp và bị ngập ngừng giữa chừng."
+          },
+          {
+            code: "Can-do 18",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "どこへ行きたいか、そこで何をしたいかなど、旅行の希望や計画を、ある程度くわしく話すことができる。",
+            vi: "Nói tương đối chi tiết về mong muốn và kế hoạch du lịch: muốn đi đâu, ở đó muốn làm gì.",
+            prompts: [
+              "【Topic 4 - Can-do 18】Trình bày kế hoạch hoặc mong muốn cho chuyến du lịch Nhật Bản (hoặc du lịch cùng bạn bè) trong 90 giây: địa điểm, phương tiện, chỗ ở và trải nghiệm mong đợi.",
+              "【Topic 4 - Can-do 18】Giới thiệu một điểm du lịch nghỉ dưỡng lý tưởng ở Việt Nam và gợi ý lịch trình 2 ngày 1 đêm."
+            ],
+            sampleKeywords: ["一番行きたい所", "温泉旅館", "ゆっくり過ごす", "地元の料理", "楽しみ"],
+            demoTranscript: "私が一番行きたい所は箱根です。東京から電車で行けます。そこで温泉に入って、ゆっくり過ごしたいです。あと、旅館でおいしい和食を食べたいです。",
+            demoSelfReason: "Đã nêu địa điểm và việc muốn làm nhưng các ý nối với nhau hơi đơn giản."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T4-A】旅館やホテルのスタッフに対し、「〜ていただけませんか」などの丁寧な依頼表現と、考えながら話すときのつなぎ言葉（そうですね、ちょっと考えさせてください）を使って交渉できる。",
+          "【Challenge T4-B】旅行計画を話す際、移動手段・宿泊先・食事・体験の優先順位や理由を整理し、聞き手がワクワクするように詳しく語ることができる。"
+        ]
+      },
+      {
+        id: "T5",
+        num: 5,
+        titleJp: "最近どう？",
+        titleVi: "Dạo này thế nào?",
+        page: "p.113",
+        strategy: "知らないことばを知っている簡単なことばで言う",
+        grammar: "〜らしい、〜って、Vことになる／Vことにする、〜だっけ",
+        pronunciation: "拍とリズム",
+        fixedCandos: [
+          {
+            code: "Can-do 22",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "友人とお互いの最近の樣子について聞いたり話したりできる。また、共通の話題について話すことができる。",
+            vi: "Hỏi thăm và kể cho bạn bè nghe tình hình gần đây của nhau, đồng thời trò chuyện về chủ đề chung.",
+            prompts: [
+              "【Topic 5 - Can-do 22】Tình cờ gặp lại người bạn Nhật sau kỳ nghỉ dài. Hãy hỏi thăm tình hình học tập/công việc gần đây của bạn ấy, chia sẻ tin tức mới của bạn và nhắc lại kỷ niệm/chủ đề chung.",
+              "【Topic 5 - Can-do 22】Trò chuyện giờ giải lao với bạn cùng lớp về những thay đổi gần đây của trường hoặc tin tức của một người bạn chung."
+            ],
+            sampleKeywords: ["久しぶり", "最近どう？", "〜らしいよ", "〜ことにした", "〜だっけ"],
+            demoTranscript: "久しぶり！最近どう？私は来月から新しいアルバイトを始めることにしたよ。あ、田中さん、来月日本へ帰るって聞いたけど、本当だっけ？",
+            demoSelfReason: "Đã hỏi thăm và dùng được Vことにする, 〜って, 〜だっけ tự nhiên."
+          },
+          {
+            code: "Can-do 23",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分の最近の様子やできごとについて、何があったか、どうだったかを、ある程度くわしく話すことができる。",
+            vi: "Kể tương đối chi tiết về tình hình hoặc sự việc gần đây của bản thân: đã có chuyện gì xảy ra và cảm nhận ra sao.",
+            prompts: [
+              "【Topic 5 - Can-do 23】Kể lại một sự việc đáng nhớ hoặc thay đổi lớn trong cuộc sống của bạn thời gian gần đây (chuyển nhà, bắt đầu thói quen mới, sự cố nhỏ...) trong 90 giây.",
+              "【Topic 5 - Can-do 23】Chia sẻ về một quyết định gần đây của bạn (〜ことにした / 〜ことになった) và quá trình thực hiện."
+            ],
+            sampleKeywords: ["先月〜ことになった", "最初は大変", "ところが", "〜簡単なことばで", "今では"],
+            demoTranscript: "最近、健康のために毎日ジョギングをすることにしました。最初は朝起きるのが大変でしたが、1週間続けたら慣れてきました。今では体も軽くなって、とても気分がいいです。",
+            demoSelfReason: "Đã kể rõ quyết định mới và diễn biến nhưng nội dung hơi ngắn dưới 90 giây."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T5-A】会話の中で日本語の専門用語が浮かばないとき、止まらずに「知っている簡単なことば」で言い換えて説明し、相手と共通の話題を盛り上げることができる。",
+          "【Challenge T5-B】「〜らしい」「〜って」「Vことになった／ことにした」を自然に使い分けながら、出来事の背景と自分の気持ちの変化を生き生きと語ることができる。"
+        ]
+      },
+      {
+        id: "T6",
+        num: 6,
+        titleJp: "マンガを読もう",
+        titleVi: "Hãy đọc Manga",
+        page: "p.131",
+        strategy: "相手の言うことをみとめてから、自分の考えを言う",
+        grammar: "Vつもりだ、文＋N（名詞修飾）、〜はずだ、Vてすませる、Vずに、Vたらどうでしょうか",
+        pronunciation: "文のフォーカスとイントネーションのヤマ(1)",
+        fixedCandos: [
+          {
+            code: "Can-do 27",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "好きなマンガなどについて、内容を簡単に話したり、自分の考えを表現したりできる。また、相手の考えに対して、簡単にコメントできる。",
+            vi: "Kể tóm tắt nội dung, bày tỏ suy nghĩ về manga/phim yêu thích và bình luận ngắn về ý kiến của đối phương.",
+            prompts: [
+              "【Topic 6 - Can-do 27】Trao đổi với bạn người Nhật về việc nên đọc manga/xem phim bằng tiếng Nhật hay tiếng Việt, hoặc thảo luận về thói quen đọc truyện/xem điện thoại quá nhiều.",
+              "【Topic 6 - Can-do 27】Giới thiệu ngắn gọn bộ manga/anime bạn thích và phản hồi lại quan điểm của bạn bè khi họ có sở thích khác bạn."
+            ],
+            sampleKeywords: ["たしかに〜けど", "〜はずだ", "〜ずに", "〜たらどうでしょうか", "感動する"],
+            demoTranscript: "たしかに漢字が多いマンガは難しいですね。でも、絵があるから意味がわかるはずです。まず好きなアニメを見てから、マンガを読んだらどうでしょうか。",
+            demoSelfReason: "Đã dùng chiến lược công nhận ý đối phương (たしかに〜けど) và gợi ý (〜たらどうでしょうか)."
+          },
+          {
+            code: "Can-do 28",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "好きなマンガなどについて、どんなストーリーかをある程度くわしく話すことができる。",
+            vi: "Kể tương đối chi tiết cốt truyện của bộ manga, anime hoặc tiểu thuyết yêu thích.",
+            prompts: [
+              "【Topic 6 - Can-do 28】Giới thiệu cốt truyện và điểm hấp dẫn của một bộ manga, anime hoặc cuốn sách bạn yêu thích cho người chưa từng đọc trong 90 giây.",
+              "【Topic 6 - Can-do 28】Tóm tắt nội dung một câu chuyện nổi tiếng của Việt Nam hoặc Nhật Bản bằng các mệnh đề định ngữ (文＋N)."
+            ],
+            sampleKeywords: ["主人公は〜男の子", "夢をかなえる", "仲間といっしょに", "一番感動する場面", "ぜひ読んでほしい"],
+            demoTranscript: "私が好きなマンガは『ワンピース』です。主人公は海賊王になる夢を持っているルフィという男の子です。仲間といっしょに世界中を冒険する話です。何度読んでも感動します。",
+            demoSelfReason: "Đã dùng mệnh đề định ngữ mô tả nhân vật nhưng cốt truyện còn tóm tắt quá ngắn."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T6-A】相手の意見に反対や別案を出すとき、必ず「相手の言うことをみとめてから（たしかに〜ですが）」自分の考えや提案（〜たらどうでしょうか）を述べることができる。",
+          "【Challenge T6-B】名詞修飾（文＋N）を活用して登場人物の関係やストーリーの展開を整理し、聞き手が読みたくなるように魅力を伝えることができる。"
+        ]
+      },
+      {
+        id: "T7",
+        num: 7,
+        titleJp: "武道に挑戦！",
+        titleVi: "Thử sức với Võ đạo!",
+        page: "p.149",
+        strategy: "知らないことばを、説明して言う / 段落の構成に注目する",
+        grammar: "〜(さ)せていただく、Vことになっている、〜んでしょうか、Vていく、Vべきだ、〜である",
+        pronunciation: "複合語のアクセント",
+        fixedCandos: [
+          {
+            code: "Can-do 32",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "武道などのクラスの受講方法や規則などについて、質問したり、説明を聞いて理解したりすることができる。",
+            vi: "Đặt câu hỏi và nghe hiểu giải thích về cách tham gia, quy tắc của lớp võ đạo hoặc câu lạc bộ thể thao.",
+            prompts: [
+              "【Topic 7 - Can-do 32】Bạn đến tham quan (見学) một câu lạc bộ võ đạo (Judo, Aikido, Vovinam...) hoặc lớp thể thao. Hãy hỏi người hướng dẫn về lịch tập, trang phục, quy tắc và cách đăng ký.",
+              "【Topic 7 - Can-do 32】Một lưu học sinh Nhật muốn tham gia câu lạc bộ thể thao/võ thuật của trường bạn. Hãy giải thích quy tắc và cách tham gia."
+            ],
+            sampleKeywords: ["見学させていただく", "何曜日に", "〜ことになっている", "初心者でも", "〜んでしょうか"],
+            demoTranscript: "すみません、今日見学させていただきたいんですが。練習は何曜日にありますか。あと、初心者はどんな服を着ることになっていますか。",
+            demoSelfReason: "Đã hỏi lịch tập và trang phục bằng mẫu câu của bài nhưng cần hỏi thêm về cách đăng ký."
+          },
+          {
+            code: "Can-do 33",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分の国のスポーツについて、特徴ややり方などを、わかりやすく説明できる。",
+            vi: "Giải thích dễ hiểu đặc trưng và cách chơi của một môn thể thao hoặc võ thuật nước mình.",
+            prompts: [
+              "【Topic 7 - Can-do 33】Giới thiệu một môn võ truyền thống hoặc môn thể thao phổ biến ở Việt Nam (Vovinam, Đá cầu - ダーカウ, Bóng đá...) trong 90 giây theo bố cục 3 đoạn rõ ràng.",
+              "【Topic 7 - Can-do 33】Giải thích đặc trưng, luật chơi cơ bản và giá trị tinh thần của một môn thể thao bạn từng tập."
+            ],
+            sampleKeywords: ["伝統的なスポーツ", "特徴は〜", "ルールは簡単", "礼儀・精神", "広がっていく"],
+            demoTranscript: "今日はベトナムの『ダーカウ』というスポーツを紹介します。まず、特徴について話します。これは羽根を足でけって落とさないようにするスポーツです。ルールはとても簡単で、公園でもできます。これから世界にも広がっていくと思います。",
+            demoSelfReason: "Đã chia đoạn giới thiệu đặc trưng và luật chơi nhưng thiếu phần nêu ý nghĩa/cảm nhận kết bài."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T7-A】質問する前に「〜させていただきたいんですが」と丁寧に切り出し、専門用語は簡単な言葉で説明しながら規則や受講方法を確認できる。",
+          "【Challenge T7-B】「導入（概要）→本論（特徴・ルール）→結論（意義・今後の展望：Vていく）」の段落構成を明確にし、聞き手にわかりやすいプレゼンができる。"
+        ]
+      },
+      {
+        id: "T8",
+        num: 8,
+        titleJp: "便利な道具",
+        titleVi: "Đồ dùng tiện lợi",
+        page: "p.167",
+        strategy: "質問したりものを頼んだりするまえに、前置きをする / 説明の文の位置に注目する",
+        grammar: "V(ら)れる（尊敬形）、〜ようだ、〜の／〜やつ、〜だろう、Nもあれば、Nも、〜たら〜のに、もしも〜たら",
+        pronunciation: "アクセントで意味を区別することば",
+        fixedCandos: [
+          {
+            code: "Can-do 37",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "自分が欲しいと思っている商品について、機能やデザインなどの希望や条件をくわしく言うことができる。",
+            vi: "Nêu chi tiết mong muốn và điều kiện về chức năng, thiết kế của sản phẩm mình muốn mua.",
+            prompts: [
+              "【Topic 8 - Can-do 37】Bạn đi mua từ điển điện tử, laptop hoặc đồ gia dụng tại cửa hàng điện máy Nhật Bản. Hãy dùng câu rào đón lịch sự (前置き) và mô tả chi tiết chức năng, kích thước, mức giá bạn mong muốn.",
+              "【Topic 8 - Can-do 37】Nhờ nhân viên cửa hàng tư vấn một món đồ tiện lợi làm quà tặng cho gia đình kèm 3 điều kiện cụ thể."
+            ],
+            sampleKeywords: ["ちょっとお聞きしたいんですが", "軽くて持ち運びやすい", "〜機能がついているやつ", "〜ぐらいの予算", "おすすめ"],
+            demoTranscript: "すみません、ちょっとお聞きしたいんですが、日本語の勉強に使える電子辞書を探しています。軽くて、漢字が手書きで調べられるやつがいいんですが、ありますか。",
+            demoSelfReason: "Đã có câu rào đón và nêu 2 điều kiện nhẹ + viết tay nhưng chưa hỏi về giá cả và mẫu bán chạy."
+          },
+          {
+            code: "Can-do 38",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "自分が使っている道具について、使い方や便利な点が説明できる。",
+            vi: "Giải thích cách sử dụng và những điểm tiện lợi của đồ dùng mình đang sử dụng.",
+            prompts: [
+              "【Topic 8 - Can-do 38】Giới thiệu một đồ vật tiện lợi bạn dùng hằng ngày (điện thoại, từ điển điện tử, nồi chiên không dầu, app học tập...) trong 90 giây: cách dùng, 2 điểm tiện lợi và ví dụ thực tế.",
+              "【Topic 8 - Can-do 38】Giới thiệu một đồ vật mà bạn nghĩ 'nếu không có nó thì cuộc sống/việc học sẽ rất vất vả' (〜たら〜のに)."
+            ],
+            sampleKeywords: ["毎日使っている道具", "使い方は簡単", "Nもあれば、Nも", "もしこれがなかったら", "役に立つだろう"],
+            demoTranscript: "今日は私が毎日使っている『電子辞書』について話します。理由は二つあります。一つ目は、インターネットがなくてもすぐ調べられるからです。二つ目は、いろいろな辞書が入っているからです。国語辞典もあれば、和英辞典もあります。学生にはとてもいい道具です。",
+            demoSelfReason: "Đã nêu đủ 2 lý do và dùng NもあればNも, nhưng câu kết hơi đơn giản."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T8-A】店員に対して必ず適切な「前置き（ちょっとお聞きしたいんですが）」を入れた上で、機能・デザイン・予算の3つの条件を整理して質問できる。",
+          "【Challenge T8-B】「Nもあれば、Nも」「もしも〜たら〜のに」「〜だろう」を組み合わせて、道具の便利さと自分の生活への影響を説得力をもって説明できる。"
+        ]
+      },
+      {
+        id: "T9",
+        num: 9,
+        titleJp: "伝統的な祭り",
+        titleVi: "Lễ hội truyền thống",
+        page: "p.185",
+        strategy: "強調する / 役割語に注目する",
+        grammar: "Vたところだ、Vていた、Vているうちに、〜わけだ、というわけで、〜、〜としたら、〜のでした",
+        pronunciation: "強調による音の変化",
+        fixedCandos: [
+          {
+            code: "Can-do 42",
+            mode: "会話する",
+            modeLabel: "PART2 会話する (Tương tác)",
+            jp: "祭りや行事などの体験や感想について、ある程度くわしく話すことができる。",
+            vi: "Kể tương đối chi tiết về trải nghiệm và cảm tưởng khi tham gia lễ hội hoặc sự kiện truyền thống.",
+            prompts: [
+              "【Topic 9 - Can-do 42】Trò chuyện với bạn người Nhật sau khi bạn vừa tham gia một lễ hội truyền thống (Tết Trung thu, Tết Nguyên đán, hoặc lễ hội mùa hè Nhật Bản). Kể lại không khí lúc đó và cảm xúc thay đổi thế nào.",
+              "【Topic 9 - Can-do 42】Chia sẻ với bạn bè về một sự kiện văn hóa khiến bạn bất ngờ hoặc xúc động nhất."
+            ],
+            sampleKeywords: ["昨日〜たところ", "すごい人でにぎわっていた", "見ているうちに", "びっくりした", "というわけで"],
+            demoTranscript: "昨日、初めて日本の夏祭りに行ってきたところなんです。会場はすごい人でにぎわっていました。最初は人混みにびっくりしましたが、盆踊りを見ているうちに、とても楽しい気分になりました。",
+            demoSelfReason: "Đã dùng Vたところ, Vていた, Vているうちに để diễn tả sự thay đổi cảm xúc."
+          },
+          {
+            code: "Can-do 43",
+            mode: "長く話す",
+            modeLabel: "PART3 長く話す (Trình bày)",
+            jp: "祭りや行事について、見どころや注意することなどを簡単に説明できる。",
+            vi: "Giải thích ngắn gọn những điểm đáng xem và điều cần lưu ý về một lễ hội hoặc sự kiện.",
+            prompts: [
+              "【Topic 9 - Can-do 43】Giới thiệu một lễ hội hoặc sự kiện truyền thống của Việt Nam (Tết, Trung thu, Lễ hội Đền Hùng...) cho du khách Nhật Bản trong 90 giây: điểm đặc sắc nhất (見どころ) và điều cần lưu ý.",
+              "【Topic 9 - Can-do 43】Giới thiệu một lễ hội của Nhật Bản mà bạn tìm hiểu được kèm những điểm thú vị nhất."
+            ],
+            sampleKeywords: ["一番の見どころ", "〜わけだ", "気をつけること", "もし行くとしたら", "ぜひ体験してほしい"],
+            demoTranscript: "今日はベトナムの『中秋節』について紹介します。一番の見どころは、夜に子どもたちがちょうちんを持って歩くパレードです。街中がとてもきれいになります。ただ、とても混むので、荷物に気をつけたほうがいいです。",
+            demoSelfReason: "Đã nêu được điểm đáng xem và lưu ý nhưng chưa nhấn giọng mạnh vào điểm hấp dẫn nhất."
+          }
+        ],
+        challengeCandos: [
+          "【Challenge T9-A】「Vたところだ」「Vているうちに」「というわけで」を使いこなし、祭りや行事での臨場感と気持ちの変化を強調しながら友人に語ることができる。",
+          "【Challenge T9-B】祭りの「一番の見どころ」を音の変化やポーズで強調（強調する）しつつ、「〜としたら」を使って外国人旅行者への実践的なアドバイスまで伝えられる。"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      selectedTopicIndex: 0,
+      selectedFixedIndex: 0,
+      promptVariantIndex: 0,
+      activeChallengeText: "", // Empty string = no challenge selected
+      keywords: [],
+      inputMode: "audio",
+      recordedAudioBase64: null,
+      recordedAudioMimeType: null,
+      recordedAudio2Base64: null,
+      recordedAudio2MimeType: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      recInterval: null,
+      recSeconds: 0,
+      speechRec: null,
+      turn1Evaluation: null,
+      turn2Evaluation: null,
+      logs: JSON.parse(localStorage.getItem("marugoto_b1_cando_logs") || "[]"),
+      customApiKey: localStorage.getItem("b1_cando_gemini_key") || ""
+    };
+
+    // =========================================================================
+    // 3. HELPERS: TOAST, CLIPBOARD, AUDIO, GEMINI API & TTS
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const styles = {
+        info: "bg-navy-800 text-white border-teal-600",
+        success: "bg-emerald-800 text-white border-emerald-500",
+        warning: "bg-amber-800 text-white border-amber-400",
+        error: "bg-rose-800 text-white border-rose-500"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-medium leading-relaxed transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Safe clipboard copy for Google Sites iFrame
+    function copyTextToClipboard(text, successMsg = "Đã sao chép vào bộ nhớ tạm!") {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch (err) {
+        showToast("Không thể tự động copy, hãy bôi đen và nhấn Ctrl+C.", "warning");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) {
+            return await response.json();
+          }
+          if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+            await new Promise(res => setTimeout(res, delay));
+            delay *= 2;
+            continue;
+          }
+          const errText = await response.text();
+          throw new Error(`HTTP ${response.status}: ${errText}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function getActiveApiKey() {
+      return state.customApiKey ? state.customApiKey.trim() : "";
+    }
+
+    function pcmToWav(pcm16, sampleRate) {
+      const numChannels = 1;
+      const bytesPerSample = 2;
+      const blockAlign = numChannels * bytesPerSample;
+      const byteRate = sampleRate * blockAlign;
+      const dataSize = pcm16.length * bytesPerSample;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, "WAVE");
+      view.setUint32(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < pcm16.length; i++, offset += 2) {
+        view.setInt16(offset, pcm16[i], true);
+      }
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    async function speakJapaneseText(jpText, btnElement = null) {
+      if (!jpText) return;
+      const originalHtml = btnElement ? btnElement.innerHTML : null;
+      if (btnElement) {
+        btnElement.disabled = true;
+        btnElement.innerHTML = "<span>⏳</span><span>Đang phát...</span>";
+      }
+
+      try {
+        const apiKey = getActiveApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            parts: [{ text: `Speak naturally in standard Japanese at a clear B1 learner pace: ${jpText}` }]
+          }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Aoede" }
+              }
+            }
+          },
+          model: "gemini-2.5-flash-preview-tts"
+        };
+
+        const result = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }, 2);
+
+        const part = result?.candidates?.[0]?.content?.parts?.[0];
+        const audioData = part?.inlineData?.data;
+        const mimeType = part?.inlineData?.mimeType;
+
+        if (audioData && mimeType && mimeType.startsWith("audio/")) {
+          const rateMatch = mimeType.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          const pcmData = base64ToArrayBuffer(audioData);
+          const pcm16 = new Int16Array(pcmData);
+          const wavBlob = pcmToWav(pcm16, sampleRate);
+          const audioUrl = URL.createObjectURL(wavBlob);
+          const audio = new Audio(audioUrl);
+          audio.onended = () => {
+            if (btnElement) {
+              btnElement.disabled = false;
+              btnElement.innerHTML = originalHtml;
+            }
+          };
+          await audio.play();
+          return;
+        }
+        throw new Error("TTS fallback");
+      } catch (e) {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(jpText);
+          utter.lang = "ja-JP";
+          utter.rate = 0.95;
+          utter.onend = () => {
+            if (btnElement) {
+              btnElement.disabled = false;
+              btnElement.innerHTML = originalHtml;
+            }
+          };
+          window.speechSynthesis.speak(utter);
+        } else {
+          showToast("Trình duyệt không hỗ trợ phát âm thanh.", "warning");
+          if (btnElement) {
+            btnElement.disabled = false;
+            btnElement.innerHTML = originalHtml;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. STEP 1 RENDERING: TOPIC -> FIXED CAN-DO + CHALLENGE CAN-DO
+    // =========================================================================
+    function getCurrentTopic() {
+      return MARUGOTO_TOPICS[state.selectedTopicIndex];
+    }
+
+    function getCurrentFixedCando() {
+      const topic = getCurrentTopic();
+      return topic.fixedCandos[state.selectedFixedIndex];
+    }
+
+    function renderTopicGrid() {
+      const grid = document.getElementById("topicGrid");
+      grid.innerHTML = "";
+      MARUGOTO_TOPICS.forEach((topic, idx) => {
+        const isSelected = idx === state.selectedTopicIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "text-left p-2.5 rounded-xl border-2 border-navy-800 bg-teal-50 shadow-2xs transition flex items-center justify-between gap-2"
+          : "text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-teal-700/50 hover:bg-slate-50 transition flex items-center justify-between gap-2";
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isSelected ? 'bg-navy-800 text-white' : 'bg-slate-200 text-slate-700'}">${topic.id}</span>
+              <span class="text-xs font-bold font-jp text-slate-800 truncate">${topic.titleJp}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${topic.titleVi}</p>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0">${topic.page}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedTopicIndex = idx;
+          state.selectedFixedIndex = 0;
+          state.promptVariantIndex = 0;
+          state.activeChallengeText = "";
+          state.keywords = [];
+          renderTopicGrid();
+          renderFixedCandoGrid();
+          renderChallengeCandoList();
+          syncSelectedTaskBox();
+          renderKeywords();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderFixedCandoGrid() {
+      const topic = getCurrentTopic();
+      document.getElementById("lblCurrentTopicName").textContent = `${topic.id}: ${topic.titleJp} (${topic.page})`;
+
+      const grid = document.getElementById("fixedCandoGrid");
+      grid.innerHTML = "";
+      topic.fixedCandos.forEach((cd, idx) => {
+        const isSelected = idx === state.selectedFixedIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "text-left p-3.5 rounded-xl border-2 border-navy-800 bg-teal-50/80 shadow-xs transition space-y-1.5"
+          : "text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-teal-700/50 hover:bg-slate-50 transition space-y-1.5";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isSelected ? 'bg-navy-800 text-white' : 'bg-slate-200 text-slate-700'}">${cd.code} (Cố định)</span>
+            <span class="text-[11px] font-jp font-bold text-teal-700">${cd.modeLabel}</span>
+          </div>
+          <p class="text-xs font-bold font-jp text-slate-800 leading-relaxed">${cd.jp}</p>
+          <p class="text-[11px] text-slate-600 leading-snug">${cd.vi}</p>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedFixedIndex = idx;
+          state.promptVariantIndex = 0;
+          state.keywords = [];
+          renderFixedCandoGrid();
+          syncSelectedTaskBox();
+          renderKeywords();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderChallengeCandoList() {
+      const topic = getCurrentTopic();
+      const container = document.getElementById("challengeCandoList");
+      container.innerHTML = "";
+
+      topic.challengeCandos.forEach((chText) => {
+        const isSelected = state.activeChallengeText === chText;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "text-left p-3 rounded-xl border-2 border-amber-600 bg-amber-100/80 text-amber-950 transition space-y-1 shadow-2xs"
+          : "text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-amber-500 hover:bg-amber-50/40 text-slate-700 transition space-y-1";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-amber-800' : 'text-teal-700'}">
+              ${isSelected ? '✓ Đang bật Challenge này' : '+ Chọn thử thách này'}
+            </span>
+          </div>
+          <p class="text-xs font-jp font-medium leading-relaxed">${chText}</p>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeChallengeText = isSelected ? "" : chText;
+          renderChallengeCandoList();
+          syncSelectedTaskBox();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function syncSelectedTaskBox() {
+      const topic = getCurrentTopic();
+      const cd = getCurrentFixedCando();
+      const hasChallenge = Boolean(state.activeChallengeText);
+
+      document.getElementById("badgeMode").textContent = cd.modeLabel;
+      document.getElementById("badgeCandoCode").textContent = `${topic.id} • ${cd.code}`;
+      document.getElementById("selectedCandoJp").textContent = cd.jp;
+      document.getElementById("selectedCandoVi").textContent = cd.vi;
+
+      document.getElementById("bookStrategyText").textContent = topic.strategy;
+      document.getElementById("bookGrammarText").textContent = topic.grammar;
+      document.getElementById("bookPronunciationText").textContent = topic.pronunciation;
+
+      const chBadge = document.getElementById("badgeChallengeActive");
+      const chBanner = document.getElementById("activeChallengeBanner");
+      const clearChBtn = document.getElementById("btnClearChallenge");
+
+      if (hasChallenge) {
+        chBadge.classList.remove("hidden");
+        chBanner.classList.remove("hidden");
+        clearChBtn.classList.remove("hidden");
+        document.getElementById("activeChallengeText").textContent = state.activeChallengeText;
+      } else {
+        chBadge.classList.add("hidden");
+        chBanner.classList.add("hidden");
+        clearChBtn.classList.add("hidden");
+      }
+
+      document.getElementById("taskContextInput").value = cd.prompts[state.promptVariantIndex];
+      document.getElementById("recTargetHint").textContent =
+        cd.mode === "長く話す" ? "(Mục tiêu B1: 01:30 – 02:00)" : "(Mục tiêu B1: 02:00 – 03:00)";
+    }
+
+    // AI Generator for a New Topic-Specific Challenge Can-do
+    async function generateAiChallengeCando() {
+      const topic = getCurrentTopic();
+      const cd = getCurrentFixedCando();
+      const btn = document.getElementById("btnAiSuggestChallenge");
+      const spinner = document.getElementById("aiChallengeSpinner");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+
+      try {
+        const apiKey = getActiveApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const prompt = `Bạn là chuyên gia biên soạn giáo trình『まるごと 日本のことばと文化 中級1 B1』.
+Hãy tạo 1 mục tiêu Can-do thử thách nâng cao (Challenge Can-do trình độ B1+) riêng cho:
+- Topic: ${topic.id} ${topic.titleJp} (${topic.titleVi})
+- Can-do cố định hiện tại: ${cd.code} (${cd.mode}): ${cd.jp}
+- Chiến lược sách: ${topic.strategy}
+- Ngữ pháp sách: ${topic.grammar}
+
+Yêu cầu: Viết 1 câu Can-do tiếng Nhật (kết thúc bằng 〜ことができる) có kèm giải thích tiếng Việt ngắn trong ngoặc đơn, kết hợp ít nhất 1 chiến lược hoặc mẫu ngữ pháp của Topic này để thử thách học sinh đạt mức 4 (すばらしい). Trả về JSON { "challengeCando": "..." }.`;
+
+        const payload = {
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                challengeCando: { type: "STRING" }
+              },
+              required: ["challengeCando"]
+            }
+          }
+        };
+
+        const result = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const raw = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(raw);
+        if (parsed.challengeCando) {
+          const formatted = `【AI Challenge】${parsed.challengeCando}`;
+          topic.challengeCandos.push(formatted);
+          state.activeChallengeText = formatted;
+          renderChallengeCandoList();
+          syncSelectedTaskBox();
+          showToast("AI đã tạo và kích hoạt 1 mục tiêu Challenge mới cho Topic này!", "success");
+        }
+      } catch (e) {
+        showToast("Không thể tạo gợi ý AI lúc này. Bạn có thể chọn Challenge có sẵn hoặc tự nhập.", "warning");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+      }
+    }
+
+    function renderKeywords() {
+      const container = document.getElementById("keywordChips");
+      document.getElementById("kwCounter").textContent = state.keywords.length;
+      if (state.keywords.length === 0) {
+        container.innerHTML = `<span class="text-xs italic text-slate-400">Chưa có từ khóa nào trên thẻ ghi nhớ...</span>`;
+        return;
+      }
+      container.innerHTML = "";
+      state.keywords.forEach((kw, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-teal-700/40 text-xs font-jp font-semibold text-navy-800 shadow-2xs";
+        chip.innerHTML = `
+          <span>${idx + 1}. ${kw}</span>
+          <button type="button" class="text-slate-400 hover:text-rose-600 font-bold ml-1" aria-label="Xóa">×</button>
+        `;
+        chip.querySelector("button").addEventListener("click", () => {
+          state.keywords.splice(idx, 1);
+          renderKeywords();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function updateStepper(activeStep) {
+      for (let i = 1; i <= 4; i++) {
+        const pill = document.getElementById(`stepPill${i}`);
+        const badge = pill.querySelector("span");
+        if (i <= activeStep) {
+          pill.className = "flex items-center gap-2.5 p-2.5 rounded-xl bg-teal-50 border border-teal-700/30 text-navy-800 transition";
+          badge.className = "w-6 h-6 rounded-full bg-navy-800 text-white text-xs font-bold flex items-center justify-center shrink-0";
+        } else {
+          pill.className = "flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 transition";
+          badge.className = "w-6 h-6 rounded-full bg-slate-300 text-white text-xs font-bold flex items-center justify-center shrink-0";
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. AUDIO RECORDING & SPEECH RECOGNITION
+    // =========================================================================
+    function formatDuration(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    async function startRecording(turn = 1) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Trình duyệt hoặc khung nhúng chưa cấp quyền micro. Bạn có thể chuyển sang tab Nhập bản chép lời Text.", "warning");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+        state.mediaRecorder = recorder;
+        state.audioChunks = [];
+        state.recSeconds = 0;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            state.audioChunks.push(e.data);
+          }
+        };
+
+        recorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const actualMime = recorder.mimeType || "audio/webm";
+          const blob = new Blob(state.audioChunks, { type: actualMime });
+          const audioUrl = URL.createObjectURL(blob);
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64Str = reader.result.split(",")[1];
+            if (turn === 1) {
+              state.recordedAudioBase64 = base64Str;
+              state.recordedAudioMimeType = actualMime;
+              document.getElementById("audioPlayer1").src = audioUrl;
+              document.getElementById("audioPreviewBox").classList.remove("hidden");
+            } else {
+              state.recordedAudio2Base64 = base64Str;
+              state.recordedAudio2MimeType = actualMime;
+              document.getElementById("audioPlayer2").src = audioUrl;
+              document.getElementById("audioPreviewBox2").classList.remove("hidden");
+            }
+            showToast(`Đã lưu bản ghi âm Lượt ${turn}!`, "success");
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        recorder.start();
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          try {
+            const recog = new SpeechRecognition();
+            recog.lang = "ja-JP";
+            recog.continuous = true;
+            recog.interimResults = false;
+            recog.onresult = (event) => {
+              let finalChunk = "";
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) {
+                  finalChunk += event.results[i][0].transcript;
+                }
+              }
+              if (finalChunk) {
+                const targetBox = document.getElementById(turn === 1 ? "turn1Transcript" : "turn2Transcript");
+                targetBox.value = (targetBox.value + " " + finalChunk).trim();
+                updateCharCount();
+              }
+            };
+            recog.start();
+            state.speechRec = recog;
+          } catch (_) {}
+        }
+
+        if (turn === 1) {
+          document.getElementById("recIndicator").className = "w-12 h-12 rounded-full bg-rose-100 text-rose-600 animate-pulse flex items-center justify-center text-xl shrink-0";
+          document.getElementById("recStatusText").textContent = "Đang ghi âm... Hãy nhìn thẻ 流れのメモ và nói tự nhiên.";
+          document.getElementById("btnStartRec").disabled = true;
+          document.getElementById("btnStartRec").classList.add("opacity-50", "cursor-not-allowed");
+          document.getElementById("btnStopRec").disabled = false;
+          document.getElementById("btnStopRec").className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer";
+
+          clearInterval(state.recInterval);
+          state.recInterval = setInterval(() => {
+            state.recSeconds++;
+            document.getElementById("recTimer").textContent = formatDuration(state.recSeconds);
+          }, 1000);
+        } else {
+          document.getElementById("btnStartRec2").disabled = true;
+          document.getElementById("btnStartRec2").classList.add("opacity-50");
+          document.getElementById("btnStopRec2").disabled = false;
+          document.getElementById("btnStopRec2").className = "px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-bold cursor-pointer";
+        }
+      } catch (err) {
+        showToast("Không truy cập được micro (có thể do quyền iframe Google Sites). Hãy dùng khung nhập bản chép lời Text.", "warning");
+      }
+    }
+
+    function stopRecording(turn = 1) {
+      if (state.mediaRecorder && state.mediaRecorder.state !== "inactive") {
+        state.mediaRecorder.stop();
+      }
+      if (state.speechRec) {
+        try { state.speechRec.stop(); } catch (_) {}
+        state.speechRec = null;
+      }
+      clearInterval(state.recInterval);
+
+      if (turn === 1) {
+        document.getElementById("recIndicator").className = "w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0";
+        document.getElementById("recStatusText").textContent = "Đã dừng ghi âm. Chọn mức tự chấm bên dưới để mở khóa AI.";
+        document.getElementById("btnStartRec").disabled = false;
+        document.getElementById("btnStartRec").classList.remove("opacity-50", "cursor-not-allowed");
+        document.getElementById("btnStopRec").disabled = true;
+        document.getElementById("btnStopRec").className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-bold transition cursor-not-allowed";
+      } else {
+        document.getElementById("btnStartRec2").disabled = false;
+        document.getElementById("btnStartRec2").classList.remove("opacity-50");
+        document.getElementById("btnStopRec2").disabled = true;
+        document.getElementById("btnStopRec2").className = "px-3 py-1.5 rounded-lg bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed";
+      }
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById("turn1Transcript").value.trim().length;
+      document.getElementById("charCount1").textContent = `${len} ký tự`;
+    }
+
+    // =========================================================================
+    // 6. DETAILED CAN-DO-ANCHORED AI EVALUATION (TURN 1 & TURN 2)
+    // =========================================================================
+    async function evaluateTurn1() {
+      const transcript = document.getElementById("turn1Transcript").value.trim();
+      const hasAudio = Boolean(state.recordedAudioBase64);
+      const selectedRadio = document.querySelector('input[name="selfScore1"]:checked');
+      const selfReason = document.getElementById("selfReasonInput").value.trim();
+
+      if (!hasAudio && !transcript) {
+        showToast("Vui lòng ghi âm giọng nói hoặc nhập lời nói tiếng Nhật Lượt 1 trước.", "warning");
+        return;
+      }
+      if (!selectedRadio) {
+        showToast("Khóa tự đánh giá: Bạn cần chọn mức tự chấm (1–4) trước khi AI phản hồi!", "warning");
+        return;
+      }
+
+      const selfScore = parseInt(selectedRadio.value, 10);
+      const topic = getCurrentTopic();
+      const cd = getCurrentFixedCando();
+      const taskContext = document.getElementById("taskContextInput").value.trim();
+      const challengeGoal = state.activeChallengeText;
+
+      const btn = document.getElementById("btnEvaluateTurn1");
+      const spinner = document.getElementById("eval1Spinner");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+
+      try {
+        const apiKey = getActiveApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const systemPrompt = `Bạn là Huấn luyện viên & Giám khảo Luyện nói tiếng Nhật chuyên sâu trình độ B1 (đầu N3), bám sát 100% giáo trình『まるごと 日本のことばと文化 中級1 B1』và chuẩn JF Standard.
+
+NGUYÊN TẮC CỐT LÕI:
+Mọi nhận xét, chấm điểm và gợi ý (Từ vựng, Ngữ pháp, Ý tưởng, Cấu trúc) BẮT BUỘC PHẢI XOAY QUANH VÀ PHỤC VỤ TRỰC TIẾP CHO MỤC TIÊU CAN-DO CỐ ĐỊNH + CAN-DO CHALLENGE (NẾU CÓ) + CHIẾN LƯỢC CỦA TOPIC ĐANG HỌC.
+
+1. CHẤM RUBRIC MARUGOTO B1 (Thang 16đ hoặc 12đ):
+   - taskScore (1-4đ): Mức độ hoàn thành mục đích giao tiếp của Can-do cố định (và Challenge nếu có) trong bối cảnh (場面＋目的).
+   - grammarScore (1-4đ): Vận dụng mẫu câu trong bài (文法・文型) và từ nối (接続詞).
+   - specificScore (1-4đ):
+     * Nếu mode là "会話する": chấm やりとり・流暢さ (phản xạ, あいづち, dùng đúng ストラテジー của Topic).
+     * Nếu mode là "長く話す": chấm 談話構成・流暢さ (bố cục 3 phần 導入・本論・結論, liên kết mạch lạc).
+   - pronunciationScore (0-4đ): Nếu CÓ file audio thì chấm 1-4đ cho 発音・ことばの使いわけ; nếu KHÔNG CÓ audio (chỉ text) thì bắt buộc để pronunciationScore = 0 và ghi chú rõ ở pronunciationNote.
+
+2. PHẢN HỒI ĐỐI CHIẾU TRỰC TIẾP THEO CAN-DO:
+   - baseCandoReflection: Phân tích cụ thể người học đã làm được phần nào của Can-do cố định (trích dẫn nguyên văn câu tiếng Nhật người học đã nói) và còn thiếu vế nào của Can-do.
+   - challengeStrategyReflection: Đánh giá việc áp dụng Chiến lược (ストラテジー) của Topic và mức độ chinh phục mục tiêu Challenge (nếu người học có chọn Challenge; nếu không chọn thì nhận xét việc dùng ストラテジー của sách).
+
+3. GỢI Ý NÂNG CẤP CHI TIẾT 4 TRỤ CỘT (TẤT CẢ PHẢI GẮN VỚI CAN-DO):
+   - vocabSuggestions (3-4 mục): Từ vựng, cụm từ cố định, câu rào đón (前置き) hoặc あいづち đắt giá giúp thực hiện tốt Can-do của Topic này. Mỗi mục gồm: wordJp (có cách đọc), meaningVi, exampleJp (câu mẫu áp dụng vào đúng tình huống này), whyForCando (vì sao từ này giúp đạt Can-do).
+   - grammarSuggestions (2-3 mục): Mẫu câu ngữ pháp trong『まるごと B1』(ưu tiên 文法・文型 của Topic này) để nâng cấp câu nói của học sinh. Mỗi mục gồm: patternJp, beforeAfterVi (so sánh câu học sinh nói hoặc còn thiếu -> câu nâng cấp), upgradedSentenceJp, explanationVi (giải thích gắn với Can-do).
+   - ideaSuggestions (3 mục): Gợi ý ý tưởng nội dung (lý do, ví dụ thực tế, góc nhìn mở rộng hoặc câu hỏi nối tiếp) giúp bài nói đầy đặn, thuyết phục và chạm mức 3–4 của Can-do. Mỗi mục gồm: ideaTitleVi, ideaDetailVi, samplePhraseJp (câu tiếng Nhật gợi ý triển khai ý đó).
+   - structureSteps (3-4 bước): Khung cấu trúc bài nói / luồng hội thoại chuẩn cho Can-do này (VD: Bước 1 前置き/導入 → Bước 2 理由・具体例 → Bước 3 確認・結論), mỗi bước gồm: stepName, roleInCandoVi, transitionPhrasesJp (các từ nối / mẫu mở đầu).
+
+4. MÔ PHỎNG LƯỢT 2 (partnerPromptJp & partnerPromptVi):
+   Đóng vai đối tác Nhật Bản mở 1 tình huống/câu hỏi nối tiếp tự nhiên để học sinh thực hành áp dụng ngay các gợi ý Từ vựng/Ngữ pháp/Idea/Cấu trúc vừa học ở Lượt 2.`;
+
+        const userPromptText = `DỮ LIỆU BÀI NÓI CỦA SINH VIÊN:
+- Giáo trình: 『まるごと 中級1 B1』 — ${topic.id}: ${topic.titleJp} (${topic.titleVi}, ${topic.page})
+- Can-do cố định đã chọn: ${cd.code} (${cd.mode}): ${cd.jp} (${cd.vi})
+- Can-do Challenge (Thử thách chọn thêm): ${challengeGoal ? challengeGoal : "(Không chọn thêm Challenge)"}
+- Chiến lược sách (ストラテジー): ${topic.strategy}
+- Mẫu câu sách (文法・文型): ${topic.grammar}
+- Điểm ngữ âm sách (発音): ${topic.pronunciation}
+- Bối cảnh nhiệm vụ: ${taskContext}
+- Thẻ từ khóa (流れのメモ): ${state.keywords.length ? state.keywords.join(", ") : "(Không nhập)"}
+- Có file ghi âm đính kèm không?: ${hasAudio ? "CÓ FILE AUDIO ĐÍNH KÈM" : "KHÔNG CÓ AUDIO (CHỈ CÓ TEXT)"}
+- Lời nói Lượt 1 của sinh viên: ${transcript || "(Hãy nghe trực tiếp trong file audio đính kèm)"}
+- Sinh viên tự chấm mức: ${selfScore} / 4
+- Lý do sinh viên tự chấm: ${selfReason || "(Không ghi lý do)"}
+
+Hãy trả về JSON đầy đủ, chi tiết, giàu tính sư phạm.`;
+
+        const parts = [{ text: userPromptText }];
+        if (hasAudio) {
+          parts.push({
+            inlineData: {
+              mimeType: state.recordedAudioMimeType,
+              data: state.recordedAudioBase64
+            }
+          });
+        }
+
+        const payload = {
+          contents: [{ role: "user", parts }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                aiOverallLevel: { type: "INTEGER" },
+                calibrationStatus: { type: "STRING", enum: ["MATCH", "OVER", "UNDER"] },
+                calibrationHeadline: { type: "STRING" },
+                calibrationExplanation: { type: "STRING" },
+                taskScore: { type: "INTEGER" },
+                taskNote: { type: "STRING" },
+                grammarScore: { type: "INTEGER" },
+                grammarNote: { type: "STRING" },
+                specificScore: { type: "INTEGER" },
+                specificNote: { type: "STRING" },
+                pronunciationScore: { type: "INTEGER" },
+                pronunciationNote: { type: "STRING" },
+                baseCandoReflection: { type: "STRING" },
+                challengeStrategyReflection: { type: "STRING" },
+                goodPointsSummary: { type: "STRING" },
+                vocabSuggestions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      wordJp: { type: "STRING" },
+                      meaningVi: { type: "STRING" },
+                      exampleJp: { type: "STRING" },
+                      whyForCando: { type: "STRING" }
+                    },
+                    required: ["wordJp", "meaningVi", "exampleJp", "whyForCando"]
+                  }
+                },
+                grammarSuggestions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      patternJp: { type: "STRING" },
+                      beforeAfterVi: { type: "STRING" },
+                      upgradedSentenceJp: { type: "STRING" },
+                      explanationVi: { type: "STRING" }
+                    },
+                    required: ["patternJp", "beforeAfterVi", "upgradedSentenceJp", "explanationVi"]
+                  }
+                },
+                ideaSuggestions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      ideaTitleVi: { type: "STRING" },
+                      ideaDetailVi: { type: "STRING" },
+                      samplePhraseJp: { type: "STRING" }
+                    },
+                    required: ["ideaTitleVi", "ideaDetailVi", "samplePhraseJp"]
+                  }
+                },
+                structureSteps: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      stepName: { type: "STRING" },
+                      roleInCandoVi: { type: "STRING" },
+                      transitionPhrasesJp: { type: "STRING" }
+                    },
+                    required: ["stepName", "roleInCandoVi", "transitionPhrasesJp"]
+                  }
+                },
+                partnerPromptJp: { type: "STRING" },
+                partnerPromptVi: { type: "STRING" }
+              },
+              required: [
+                "aiOverallLevel", "calibrationStatus", "calibrationHeadline", "calibrationExplanation",
+                "taskScore", "taskNote", "grammarScore", "grammarNote",
+                "specificScore", "specificNote", "pronunciationScore", "pronunciationNote",
+                "baseCandoReflection", "challengeStrategyReflection", "goodPointsSummary",
+                "vocabSuggestions", "grammarSuggestions", "ideaSuggestions", "structureSteps",
+                "partnerPromptJp", "partnerPromptVi"
+              ]
+            }
+          }
+        };
+
+        const result = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error("Empty AI response");
+
+        const evalData = JSON.parse(rawJson);
+        evalData.hasAudio = hasAudio;
+        evalData.selfScore = selfScore;
+        state.turn1Evaluation = evalData;
+
+        renderStep3And4(evalData);
+        updateStepper(3);
+        showToast("Đã mở khóa phản hồi chi tiết 4 trụ cột theo Can-do!", "success");
+      } catch (err) {
+        showToast("Có lỗi kết nối AI. Vui lòng thử lại sau giây lát.", "error");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+      }
+    }
+
+    function renderStep3And4(data) {
+      const cd = getCurrentFixedCando();
+      const maxRubric = data.hasAudio && data.pronunciationScore > 0 ? 16 : 12;
+      const totalRubric = data.taskScore + data.grammarScore + data.specificScore + (maxRubric === 16 ? data.pronunciationScore : 0);
+      data.totalRubric = totalRubric;
+      data.maxRubric = maxRubric;
+
+      document.getElementById("rubricModeTag").textContent =
+        maxRubric === 16 ? "Thang 16 điểm (Có Audio)" : "Thang 12 điểm (Chỉ Text - Bỏ qua tiêu chí 4)";
+
+      // Calibration Card
+      const calCard = document.getElementById("calibrationCard");
+      const calBadge = document.getElementById("calibrationBadge");
+      if (data.calibrationStatus === "MATCH") {
+        calCard.className = "rounded-xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-emerald-50/70 border-emerald-300";
+        calBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900";
+        calBadge.textContent = "✓ Nhận thức khớp chuẩn";
+      } else if (data.calibrationStatus === "OVER") {
+        calCard.className = "rounded-xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-rose-50/70 border-rose-300";
+        calBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-200 text-rose-900";
+        calBadge.textContent = "⚠️ Tự chấm cao hơn thực tế (Overestimation)";
+      } else {
+        calCard.className = "rounded-xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-amber-50/70 border-amber-300";
+        calBadge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900";
+        calBadge.textContent = "ℹ️ Tự chấm thấp hơn thực tế (Underestimation)";
+      }
+
+      document.getElementById("calibrationHeadline").textContent = data.calibrationHeadline;
+      document.getElementById("calibrationNote").textContent = data.calibrationExplanation;
+      document.getElementById("dispSelfScore").textContent = `${data.selfScore} / 4`;
+      document.getElementById("dispAiLevel").textContent = `${data.aiOverallLevel} / 4`;
+      document.getElementById("dispTotalRubric").textContent = `${totalRubric} / ${maxRubric}`;
+
+      // 4 Rubric Cards
+      const specificLabel = cd.mode === "長く話す" ? "3. 談話構成・流暢さ" : "3. やりとり・流暢さ";
+      const criteriaCards = [
+        { title: "1. タスク達成 (Đạt Can-do)", score: data.taskScore, max: 4, note: data.taskNote },
+        { title: "2. 文法・表現", score: data.grammarScore, max: 4, note: data.grammarNote },
+        { title: specificLabel, score: data.specificScore, max: 4, note: data.specificNote },
+        {
+          title: "4. 発音・ことばの使いわけ",
+          score: maxRubric === 16 ? data.pronunciationScore : "N/A",
+          max: maxRubric === 16 ? 4 : "-",
+          note: data.pronunciationNote
+        }
+      ];
+
+      const grid = document.getElementById("rubricBreakdownGrid");
+      grid.innerHTML = "";
+      criteriaCards.forEach(c => {
+        const isPass = typeof c.score === "number" && c.score >= 3;
+        const badgeStyle = c.score === "N/A"
+          ? "bg-slate-200 text-slate-600"
+          : (isPass ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800");
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-slate-200 bg-slate-50/60 p-3 flex flex-col justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-bold text-navy-800 font-jp">${c.title}</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold shrink-0 ${badgeStyle}">${c.score}${c.max !== "-" ? "/4" : ""}</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">${c.note}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Direct Can-do Attainment Reflections
+      document.getElementById("baseCandoReflection").textContent = data.baseCandoReflection;
+      document.getElementById("challengeStrategyReflection").textContent = data.challengeStrategyReflection;
+      document.getElementById("goodPointsInline").textContent = data.goodPointsSummary;
+
+      // Render Pillar 1: Vocabulary
+      const vocabList = document.getElementById("vocabSuggestionsList");
+      vocabList.innerHTML = "";
+      data.vocabSuggestions.forEach(v => {
+        const box = document.createElement("div");
+        box.className = "bg-white rounded-xl p-3 border border-slate-200 space-y-1.5 shadow-2xs";
+        box.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-navy-800 font-jp">${v.wordJp}</p>
+              <p class="text-[11px] font-semibold text-teal-700">${v.meaningVi}</p>
+            </div>
+            <button type="button" class="px-2 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold shrink-0 transition">
+              🔊 Nghe câu
+            </button>
+          </div>
+          <p class="text-xs font-jp bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-800">${v.exampleJp}</p>
+          <p class="text-[11px] text-slate-600"><span class="font-bold text-navy-800">Tác dụng cho Can-do:</span> ${v.whyForCando}</p>
+        `;
+        box.querySelector("button").addEventListener("click", (e) => speakJapaneseText(v.exampleJp, e.currentTarget));
+        vocabList.appendChild(box);
+      });
+
+      // Render Pillar 2: Grammar
+      const gramList = document.getElementById("grammarSuggestionsList");
+      gramList.innerHTML = "";
+      data.grammarSuggestions.forEach(g => {
+        const box = document.createElement("div");
+        box.className = "bg-white rounded-xl p-3.5 border border-slate-200 space-y-2 shadow-2xs";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-navy-800 text-white text-xs font-bold font-jp">${g.patternJp}</span>
+            <button type="button" class="px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold transition">
+              🔊 Nghe câu nâng cấp
+            </button>
+          </div>
+          <p class="text-xs text-slate-600">${g.beforeAfterVi}</p>
+          <p class="text-xs sm:text-sm font-bold font-jp bg-sand-50 p-2.5 rounded-lg border border-amber-200/80 text-navy-900">${g.upgradedSentenceJp}</p>
+          <p class="text-[11px] text-slate-600 leading-relaxed"><span class="font-bold text-teal-800">Gắn với Can-do:</span> ${g.explanationVi}</p>
+        `;
+        box.querySelector("button").addEventListener("click", (e) => speakJapaneseText(g.upgradedSentenceJp, e.currentTarget));
+        gramList.appendChild(box);
+      });
+
+      // Render Pillar 3: Ideas
+      const ideaList = document.getElementById("ideaSuggestionsList");
+      ideaList.innerHTML = "";
+      data.ideaSuggestions.forEach((idea, i) => {
+        const box = document.createElement("div");
+        box.className = "bg-white rounded-xl p-3 border border-slate-200 space-y-1.5 shadow-2xs";
+        box.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-bold text-navy-800">💡 Idea ${i + 1}: ${idea.ideaTitleVi}</span>
+            <button type="button" class="px-2 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold shrink-0 transition">
+              🔊 Nghe gợi ý
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">${idea.ideaDetailVi}</p>
+          <p class="text-xs font-jp bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-800">${idea.samplePhraseJp}</p>
+        `;
+        box.querySelector("button").addEventListener("click", (e) => speakJapaneseText(idea.samplePhraseJp, e.currentTarget));
+        ideaList.appendChild(box);
+      });
+
+      // Render Pillar 4: Structure
+      const structList = document.getElementById("structureSuggestionsList");
+      structList.innerHTML = "";
+      data.structureSteps.forEach((st, i) => {
+        const row = document.createElement("div");
+        row.className = "bg-white rounded-xl p-3 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs";
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-teal-700 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+              <span class="text-xs font-bold text-navy-800 font-jp">${st.stepName}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 pl-7">${st.roleInCandoVi}</p>
+            <p class="text-xs font-jp font-semibold text-teal-800 pl-7">${st.transitionPhrasesJp}</p>
+          </div>
+          <button type="button" class="self-start sm:self-center px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold shrink-0 transition">
+            🔊 Nghe mẫu
+          </button>
+        `;
+        row.querySelector("button").addEventListener("click", (e) => speakJapaneseText(st.transitionPhrasesJp, e.currentTarget));
+        structList.appendChild(row);
+      });
+
+      // Reset Pillar Tab to Vocabulary
+      switchPillarTab("vocab");
+
+      // Step 4 Partner Prompt
+      document.getElementById("aiPartnerPromptJp").textContent = data.partnerPromptJp;
+      document.getElementById("aiPartnerPromptVi").textContent = data.partnerPromptVi;
+
+      // Reveal Step 3 & Step 4
+      const s3 = document.getElementById("step3Section");
+      const s4 = document.getElementById("step4Section");
+      s3.classList.remove("hidden");
+      s4.classList.remove("hidden");
+      document.getElementById("turn2ResultBox").classList.add("hidden");
+      s3.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function switchPillarTab(pillarKey) {
+      document.querySelectorAll(".pillar-tab-btn").forEach(btn => {
+        const isTarget = btn.getAttribute("data-pillar") === pillarKey;
+        btn.className = isTarget
+          ? "pillar-tab-btn px-3 py-2.5 rounded-xl bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition"
+          : "pillar-tab-btn px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition";
+      });
+      document.querySelectorAll(".pillar-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `pillarPanel-${pillarKey}`);
+      });
+    }
+
+    async function evaluateTurn2() {
+      if (!state.turn1Evaluation) return;
+      const t2Text = document.getElementById("turn2Transcript").value.trim();
+      const hasAudio2 = Boolean(state.recordedAudio2Base64);
+
+      if (!t2Text && !hasAudio2) {
+        showToast("Hãy ghi âm hoặc nhập câu trả lời nâng cấp Lượt 2 trước.", "warning");
+        return;
+      }
+
+      const btn = document.getElementById("btnEvaluateTurn2");
+      const spinner = document.getElementById("eval2Spinner");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+
+      try {
+        const apiKey = getActiveApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const topic = getCurrentTopic();
+        const cd = getCurrentFixedCando();
+        const t1 = state.turn1Evaluation;
+
+        const prompt = `Bạn là Huấn luyện viên Luyện nói tiếng Nhật B1 (Giáo trình『まるごと 中級1 B1』).
+Sinh viên vừa thực hiện Lượt nói nâng cấp (Lượt 2) dựa trên mục tiêu Can-do và các gợi ý Từ vựng / Ngữ pháp / Idea / Cấu trúc ở Lượt 1.
+- Topic & Can-do: ${topic.id} ${topic.titleJp} — ${cd.code} (${cd.jp})
+- Challenge (nếu có): ${state.activeChallengeText || "Không"}
+- Nhận xét Can-do Lượt 1: ${t1.baseCandoReflection}
+- Điểm Lượt 1: ${t1.totalRubric}/${t1.maxRubric} (Mức tổng thể ${t1.aiOverallLevel}/4)
+- Lời thoại đối tác AI ở Lượt 2: ${t1.partnerPromptJp}
+- Câu trả lời Lượt 2 của sinh viên: ${t2Text || "(Nghe trong file audio đính kèm)"}
+
+Hãy đánh giá mức độ tiến bộ của Lượt 2 dựa trên Can-do và xuất JSON gồm:
+1. turn2TotalScore: tổng điểm mới trên cùng thang ${t1.maxRubric}đ.
+2. turn2OverallLevel: mức đạt chuẩn mới (1-4).
+3. feedbackVi: nhận xét ngắn gọn (2-3 câu tiếng Việt) chỉ rõ sinh viên đã áp dụng tốt gợi ý Từ vựng/Ngữ pháp/Idea/Cấu trúc nào để đạt Can-do.
+4. twoLineLogSummary: tóm tắt đúng 2 dòng súc tích (tiếng Việt kèm trích dẫn tiếng Nhật) để sinh viên dán thẳng vào Phiếu phản tư / Nhật ký học tập (学習ログ).`;
+
+        const parts = [{ text: prompt }];
+        if (hasAudio2) {
+          parts.push({
+            inlineData: {
+              mimeType: state.recordedAudio2MimeType,
+              data: state.recordedAudio2Base64
+            }
+          });
+        }
+
+        const payload = {
+          contents: [{ role: "user", parts }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                turn2TotalScore: { type: "INTEGER" },
+                turn2OverallLevel: { type: "INTEGER" },
+                feedbackVi: { type: "STRING" },
+                twoLineLogSummary: { type: "STRING" }
+              },
+              required: ["turn2TotalScore", "turn2OverallLevel", "feedbackVi", "twoLineLogSummary"]
+            }
+          }
+        };
+
+        const result = await fetchWithBackoff(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const t2Data = JSON.parse(rawJson);
+        state.turn2Evaluation = t2Data;
+
+        document.getElementById("turn2ScoreProgression").textContent =
+          `${t1.totalRubric}/${t1.maxRubric}đ → ${t2Data.turn2TotalScore}/${t1.maxRubric}đ (Mức ${t2Data.turn2OverallLevel}/4)`;
+        document.getElementById("turn2FeedbackText").textContent = t2Data.feedbackVi;
+        document.getElementById("reflectionSummaryOutput").value = t2Data.twoLineLogSummary;
+
+        document.getElementById("turn2ResultBox").classList.remove("hidden");
+        updateStepper(4);
+
+        saveToPortfolioLog(topic, cd, t1, t2Data);
+        showToast("Đã hoàn thành vòng lặp tự điều chỉnh & lưu vào 学習ログ!", "success");
+      } catch (err) {
+        showToast("Không thể chấm Lượt 2 lúc này. Vui lòng thử lại.", "error");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 7. PORTFOLIO LOG STORAGE & MODAL (学習ログ)
+    // =========================================================================
+    function saveToPortfolioLog(topic, cd, t1, t2) {
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+      const entry = {
+        date: dateStr,
+        topicCode: `${topic.id} (${cd.code})`,
+        title: `${topic.titleJp} — ${cd.mode}`,
+        hasChallenge: Boolean(state.activeChallengeText),
+        selfScore: t1.selfScore,
+        aiScore1: t1.aiOverallLevel,
+        aiScore2: t2.turn2OverallLevel,
+        rubricProgress: `${t1.totalRubric}/${t1.maxRubric} → ${t2.turn2TotalScore}/${t1.maxRubric}`,
+        summary: t2.twoLineLogSummary
+      };
+      state.logs.unshift(entry);
+      localStorage.setItem("marugoto_b1_cando_logs", JSON.stringify(state.logs));
+      updateLogBadge();
+    }
+
+    function updateLogBadge() {
+      document.getElementById("logCountBadge").textContent = state.logs.length;
+    }
+
+    function renderLogModal() {
+      const body = document.getElementById("logModalBody");
+      if (state.logs.length === 0) {
+        body.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Chưa có phiên luyện tập nào được lưu. Hãy hoàn thành Bước 1 → Bước 4 để tự động ghi nhận vào 学習ログ.</p>`;
+        return;
+      }
+      body.innerHTML = "";
+      state.logs.forEach((log) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-navy-800 text-white text-[11px] font-bold">${log.topicCode}</span>
+              <span class="text-xs font-bold font-jp text-slate-800">${log.title}</span>
+              ${log.hasChallenge ? '<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 text-[10px] font-bold">+Challenge</span>' : ''}
+            </div>
+            <span class="text-[11px] text-slate-500">${log.date} • Tự chấm: <strong>${log.selfScore}</strong> → AI: <strong>${log.aiScore1} → ${log.aiScore2}</strong> (${log.rubricProgress})</span>
+          </div>
+          <p class="text-xs text-slate-700 whitespace-pre-line bg-white p-2 rounded-lg border border-slate-200">${log.summary}</p>
+        `;
+        body.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTopicGrid();
+      renderFixedCandoGrid();
+      renderChallengeCandoList();
+      syncSelectedTaskBox();
+      renderKeywords();
+      updateLogBadge();
+
+      // Switch scenario prompt variant
+      document.getElementById("btnSwitchPrompt").addEventListener("click", () => {
+        const cd = getCurrentFixedCando();
+        state.promptVariantIndex = (state.promptVariantIndex + 1) % cd.prompts.length;
+        syncSelectedTaskBox();
+      });
+
+      // Challenge Can-do actions
+      document.getElementById("btnAiSuggestChallenge").addEventListener("click", generateAiChallengeCando);
+      document.getElementById("btnClearChallenge").addEventListener("click", () => {
+        state.activeChallengeText = "";
+        renderChallengeCandoList();
+        syncSelectedTaskBox();
+      });
+      document.getElementById("btnApplyCustomChallenge").addEventListener("click", () => {
+        const val = document.getElementById("customChallengeInput").value.trim();
+        if (!val) {
+          showToast("Hãy nhập nội dung Can-do thử thách trước khi áp dụng.", "warning");
+          return;
+        }
+        state.activeChallengeText = `【Tự chọn Challenge】${val}`;
+        document.getElementById("customChallengeInput").value = "";
+        renderChallengeCandoList();
+        syncSelectedTaskBox();
+        showToast("Đã bật mục tiêu Challenge tự chọn!", "success");
+      });
+
+      // Keyword card (Max 5)
+      const handleAddKeyword = () => {
+        const input = document.getElementById("keywordInput");
+        const val = input.value.trim();
+        if (!val) return;
+        if (state.keywords.length >= 5) {
+          showToast("Thẻ 流れのメモ chỉ cho phép tối đa 5 từ khóa để tránh học vẹt kịch bản!", "warning");
+          return;
+        }
+        state.keywords.push(val);
+        input.value = "";
+        renderKeywords();
+      };
+      document.getElementById("btnAddKeyword").addEventListener("click", handleAddKeyword);
+      document.getElementById("keywordInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleAddKeyword();
+        }
+      });
+      document.getElementById("btnFillKeywords").addEventListener("click", () => {
+        const cd = getCurrentFixedCando();
+        state.keywords = [...cd.sampleKeywords];
+        renderKeywords();
+        showToast("Đã nạp 5 từ khóa gợi ý theo Topic!", "info");
+      });
+
+      // 1-Click Pilot Demo (Defaults to Topic 4 Can-do 17 + Challenge if none chosen, or uses current selection)
+      document.getElementById("btnLoadDemo").addEventListener("click", () => {
+        const topic = getCurrentTopic();
+        const cd = getCurrentFixedCando();
+        if (!state.activeChallengeText && topic.challengeCandos.length > 0) {
+          state.activeChallengeText = topic.challengeCandos[0];
+          renderChallengeCandoList();
+          syncSelectedTaskBox();
+        }
+        state.keywords = [...cd.sampleKeywords];
+        renderKeywords();
+        document.getElementById("turn1Transcript").value = cd.demoTranscript;
+        updateCharCount();
+        const radio = document.querySelector('input[name="selfScore1"][value="3"]');
+        if (radio) radio.checked = true;
+        document.getElementById("selfReasonInput").value = cd.demoSelfReason;
+        updateStepper(2);
+        showToast(`Đã nạp bài mẫu cho ${topic.id} (${cd.code}) + Challenge. Nhấn nút mở khóa AI bên dưới!`, "success");
+      });
+
+      // Input mode tabs
+      document.getElementById("tabAudioMode").addEventListener("click", () => {
+        state.inputMode = "audio";
+        document.getElementById("tabAudioMode").className = "px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition";
+        document.getElementById("tabTextMode").className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition";
+        document.getElementById("panelAudioMode").classList.remove("hidden");
+      });
+      document.getElementById("tabTextMode").addEventListener("click", () => {
+        state.inputMode = "text";
+        document.getElementById("tabTextMode").className = "px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition";
+        document.getElementById("tabAudioMode").className = "px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition";
+        document.getElementById("panelAudioMode").classList.add("hidden");
+      });
+
+      // Recording buttons
+      document.getElementById("btnStartRec").addEventListener("click", () => startRecording(1));
+      document.getElementById("btnStopRec").addEventListener("click", () => stopRecording(1));
+      document.getElementById("btnClearAudio").addEventListener("click", () => {
+        state.recordedAudioBase64 = null;
+        state.recordedAudioMimeType = null;
+        document.getElementById("audioPreviewBox").classList.add("hidden");
+        document.getElementById("recTimer").textContent = "00:00";
+      });
+      document.getElementById("btnStartRec2").addEventListener("click", () => startRecording(2));
+      document.getElementById("btnStopRec2").addEventListener("click", () => stopRecording(2));
+
+      document.getElementById("turn1Transcript").addEventListener("input", updateCharCount);
+
+      // Step 2 -> Step 3 Evaluation
+      document.getElementById("btnEvaluateTurn1").addEventListener("click", evaluateTurn1);
+
+      // Pillar Tabs in Step 3
+      document.querySelectorAll(".pillar-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchPillarTab(btn.getAttribute("data-pillar"));
+        });
+      });
+
+      // Play AI partner prompt audio
+      document.getElementById("btnPlayPartnerPrompt").addEventListener("click", (e) => {
+        const jp = document.getElementById("aiPartnerPromptJp").textContent;
+        speakJapaneseText(jp, e.currentTarget);
+      });
+
+      // Step 4 Turn 2 Evaluation
+      document.getElementById("btnEvaluateTurn2").addEventListener("click", evaluateTurn2);
+
+      // Copy 2-line Reflection Summary
+      document.getElementById("btnCopySummary").addEventListener("click", () => {
+        const text = document.getElementById("reflectionSummaryOutput").value;
+        copyTextToClipboard(text, "Đã copy tóm tắt 2 dòng để dán vào Excel / Reflection Sheet!");
+      });
+
+      // Portfolio Log Modal
+      document.getElementById("btnOpenLog").addEventListener("click", () => {
+        renderLogModal();
+        document.getElementById("logModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseLog").addEventListener("click", () => {
+        document.getElementById("logModal").classList.add("hidden");
+      });
+      document.getElementById("btnClearLogs").addEventListener("click", () => {
+        state.logs = [];
+        localStorage.removeItem("marugoto_b1_cando_logs");
+        updateLogBadge();
+        renderLogModal();
+        showToast("Đã xóa lịch sử nhật ký.", "info");
+      });
+      document.getElementById("btnCopyAllLogs").addEventListener("click", () => {
+        if (state.logs.length === 0) return;
+        const tsv = state.logs.map(l =>
+          `${l.date}\t${l.topicCode}\t${l.title}\t${l.selfScore} -> ${l.aiScore1}\t${l.rubricProgress}\t${l.summary.replace(/\n/g, " ")}`
+        ).join("\n");
+        copyTextToClipboard(tsv, "Đã copy toàn bộ bảng 学習ログ dạng bảng để dán thẳng vào Google Sheets / Excel!");
+      });
+
+      // Settings Modal
+      document.getElementById("btnOpenSettings").addEventListener("click", () => {
+        document.getElementById("customApiKeyInput").value = state.customApiKey;
+        document.getElementById("settingsModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseSettings").addEventListener("click", () => {
+        document.getElementById("settingsModal").classList.add("hidden");
+      });
+      document.getElementById("btnSaveSettings").addEventListener("click", () => {
+        state.customApiKey = document.getElementById("customApiKeyInput").value.trim();
+        localStorage.setItem("b1_cando_gemini_key", state.customApiKey);
+        document.getElementById("settingsModal").classList.add("hidden");
+        showToast("Đã lưu cấu hình!", "success");
+      });
+    });
+  </script>
+</body>
+</html>
